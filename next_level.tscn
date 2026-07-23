@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://15gl08c52pbl"]
+
+[ext_resource type="Script" uid="uid://b2qnw5b4sgphu" path="res://next_level.gd" id="1_1m5ts"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+albedo_color = Color(0.05300001, 0.53, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ds2lj"]
+material = SubResource("StandardMaterial3D_272bh")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ds2lj"]
+size = Vector3(1, 0.2, 1)
+
+[node name="NextLevel" type="StaticBody3D" unique_id=1295327898]
+transform = Transform3D(7, 0, 0, 0, 7, 0, 0, 0, 7, 0, 0, 0)
+script = ExtResource("1_1m5ts")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1002970456]
+transform = Transform3D(1, 0, 0, 0, 0.2, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("BoxMesh_ds2lj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1689591480]
+shape = SubResource("BoxShape3D_ds2lj")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=342266263]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1464071653]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, 0, 0)
+shape = SubResource("BoxShape3D_ds2lj")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

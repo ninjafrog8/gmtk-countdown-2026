@@ -3,15 +3,19 @@ class_name Player
 
 
 const SPEED = 4
-const RUN_SPEED = 15
+const MAX_SPEED = 15
+var max_speed = MAX_SPEED
 const GRAVITY = 63
 const JUMP_SPEED = 20
 
 # const mouse_sensitivity = 0.002
 const mouse_sensitivity = 0.01
 
+var wall_col_data: Vector3 = Vector3.ZERO
+var last_on_floor_or_wall = "wall"
 @onready var coyote_time: Timer = $CoyoteTime
 @onready var jump_buffer: Timer = $JumpBuffer
+@onready var disable_input: Timer = $DisableInput
 
 var actually_jumping = false
 
@@ -19,45 +23,63 @@ func _ready():
 	velocity.y = -GRAVITY
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+	Game.on_collect_item.connect(on_collect_item)
 
 func is_jump_buffer_active():
 	return not jump_buffer.is_stopped()
 
-func is_coyote_time_active():
-	return not coyote_time.is_stopped()
+func is_input_allowed():
+	return disable_input.is_stopped()
+
+func is_coyote_time_active(type):
+	return not coyote_time.is_stopped() and last_on_floor_or_wall == type
 
 func _physics_process(delta: float) -> void:
+	if is_on_floor():
+		last_on_floor_or_wall = "floor"
+		velocity.y = 0
+	elif is_on_wall_only():
+		velocity.y = clamp(velocity.y, -1, 1)
+		last_on_floor_or_wall = "wall"
+		wall_col_data = get_wall_normal()
+
 	if is_on_floor() or is_on_wall():
 		actually_jumping = false
+		coyote_time.start(0.1)
 
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer.start(0.1)
 
-	if is_on_floor():
-		velocity.y = 0
-		coyote_time.start(0.1)
-
-	else: 
+	if not is_on_floor(): 
 		if velocity.y > 0 and Input.is_action_just_released("jump") and actually_jumping == true:
 			actually_jumping = false
 			velocity.y *= 0.5
 		velocity.y -= GRAVITY * delta
 
-	if is_coyote_time_active() and is_jump_buffer_active():
+	if is_coyote_time_active("floor") and is_jump_buffer_active() and is_input_allowed():
 		coyote_time.stop()
 		jump_buffer.stop()
 		velocity.y = JUMP_SPEED
 		actually_jumping = true
 
+	elif is_coyote_time_active("wall") and is_jump_buffer_active() and is_input_allowed():
+		coyote_time.stop()
+		jump_buffer.stop()
+		velocity = (wall_col_data + Vector3.UP * 0.9).normalized() * JUMP_SPEED
+		actually_jumping = true
+		disable_input.start(0.07)
 
-	var speed = RUN_SPEED
+
+	var speed = SPEED
 	if Input.is_action_pressed("run"): 
-		speed = SPEED
+		speed = max_speed
 
-	var input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var movement_dir = transform.basis * Vector3(input.x, 0, input.y)
-	velocity.x = movement_dir.x * speed
-	velocity.z = movement_dir.z * speed
+	if is_input_allowed():
+		var input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+		var movement_dir = transform.basis * Vector3(input.x, 0, input.y)
+		var lerp_speed = 0.3 if is_on_floor() or is_on_wall() else 0.1
+		velocity.x = lerp(velocity.x, movement_dir.x * speed, lerp_speed)
+		velocity.z = lerp(velocity.z, movement_dir.z * speed, lerp_speed)
 
 	move_and_slide()
 
@@ -77,5 +99,9 @@ func _input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-func _on_killzone_body_entered(body: Node3D) -> void:
-	pass # Replace with function body.
+func on_collect_item(type: StringName):
+	if type == &"speed":
+		var old_speed = max_speed
+		max_speed = MAX_SPEED * 2
+		await get_tree().create_timer(2).timeout
+		max_speed = old_speed

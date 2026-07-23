@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b0wsksinmly8d"]
+
+[ext_resource type="Script" uid="uid://ccu70si7nqy34" path="res://item.gd" id="1_tnite"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iwtcp"]
+
+[node name="Item" type="Area3D" unique_id=876519895]
+script = ExtResource("1_tnite")
+type = &"speed"
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=1636173107]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+billboard = 1
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1518953323]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1874587627]
+shape = SubResource("BoxShape3D_iwtcp")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

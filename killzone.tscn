@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b4siw6y40eh3r"]
+
+[ext_resource type="Script" uid="uid://vjskhifwx5pq" path="res://killzone.gd" id="1_3brf5"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_iwtcp"]
+
+[node name="Killzone" type="Area3D" unique_id=2062853578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -15, 0)
+script = ExtResource("1_3brf5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1504542285]
+shape = SubResource("WorldBoundaryShape3D_iwtcp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

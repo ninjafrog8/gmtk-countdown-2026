@@ -2,9 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://det8iljip24bl" path="res://light.tscn" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://dkpqtaf7tl2v1" path="res://player/character_body_3d.tscn" id="1_ig7tw"]
-[ext_resource type="PackedScene" uid="uid://btbl5xth7ckpg" path="res://cube.tscn" id="2_0xm2m"]
-[ext_resource type="PackedScene" uid="uid://dfhga1p3s8pdq" path="res://countdown.tscn" id="4_1bvp3"]
-[ext_resource type="Script" uid="uid://vjskhifwx5pq" path="res://killzone.gd" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://b4siw6y40eh3r" path="res://killzone.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://b0wsksinmly8d" path="res://item.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://djhc585y4ppaq" path="res://countdown_billboard.gd" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://15gl08c52pbl" path="res://next_level.tscn" id="7_272bh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -21,7 +22,29 @@ glow_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_iwtcp"]
 
-[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_iwtcp"]
+[sub_resource type="Gradient" id="Gradient_7mycd"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_tnite"]
+gradient = SubResource("Gradient_7mycd")
+width = 1
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_kek77"]
+viewport_path = NodePath("MeshInstance3D/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_kek77")
+
+[sub_resource type="QuadMesh" id="QuadMesh_iwtcp"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_7mycd")
+size = Vector2(4, 4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_lquwl"]
+font_size = 96
+font_color = Color(0, 0, 0, 1)
 
 [node name="3dGame" type="Node3D" unique_id=228291927]
 
@@ -42,31 +65,58 @@ shape = SubResource("BoxShape3D_iwtcp")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D" unique_id=1694173176]
 
-[node name="Cube" parent="." unique_id=1340620091 instance=ExtResource("2_0xm2m")]
+[node name="Killzone" parent="." unique_id=2062853578 instance=ExtResource("5_lquwl")]
 
-[node name="Cube2" type="StaticBody3D" parent="." unique_id=1009736728]
-transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 14.647482, -2.261291, 0)
+[node name="Item" parent="." unique_id=876519895 instance=ExtResource("6_7mycd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4829888, 13.725084)
+image = SubResource("GradientTexture1D_tnite")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube2" unique_id=1669270099]
-shape = SubResource("BoxShape3D_iwtcp")
+[node name="NextLevel" parent="." unique_id=1295327898 instance=ExtResource("7_272bh")]
+transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, -1.8596668, 0.6682825, 26.371796)
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Cube2" unique_id=2141524589]
+[node name="Label3D" type="Label3D" parent="." unique_id=1026999164]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5573597, 3.6914597, 6.1709538)
+billboard = 1
+text = "WASD to MOVE
+SPACE to JUMP or WALLJUMP
+SHIFT to RUN"
 
-[node name="Cube3" type="StaticBody3D" parent="." unique_id=1196128607]
-transform = Transform3D(100, 0, 0, 0, 10, 0, 0, 0, 10, 6.2913246, 5.2367806, 23.372528)
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=559825117]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.792185, 6.1370306, 5.8294373)
+mesh = SubResource("QuadMesh_iwtcp")
+script = ExtResource("6_272bh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube3" unique_id=1455309243]
-shape = SubResource("BoxShape3D_iwtcp")
+[node name="SubViewport" type="SubViewport" parent="MeshInstance3D" unique_id=1875679799]
 
-[node name="CSGBox3D" type="CSGBox3D" parent="Cube3" unique_id=1584647700]
+[node name="Control" type="Control" parent="MeshInstance3D/SubViewport" unique_id=1063712794]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Countdown" parent="." unique_id=1459817921 instance=ExtResource("4_1bvp3")]
+[node name="Label" type="Label" parent="MeshInstance3D/SubViewport/Control" unique_id=1264393298]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -7.5
+offset_top = -11.5
+offset_right = 7.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "hellos"
+label_settings = SubResource("LabelSettings_lquwl")
 
-[node name="Killzone" type="Area3D" parent="." unique_id=171329841]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 0)
-script = ExtResource("5_lquwl")
+[node name="Timer" type="Timer" parent="MeshInstance3D" unique_id=292752380]
+one_shot = true
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Killzone" unique_id=1528685061]
-shape = SubResource("WorldBoundaryShape3D_iwtcp")
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=547291725]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.178901, 6.1370306, 5.8294373)
+mesh = SubResource("QuadMesh_iwtcp")
 
-[connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]
+[node name="SubViewport" type="SubViewport" parent="MeshInstance3D2" unique_id=257331184]
