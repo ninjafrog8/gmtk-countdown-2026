@@ -19,6 +19,7 @@ script = ExtResource("1_7cwo2")
 shape = SubResource("CapsuleShape3D_iwtcp")
 
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1279289297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5601578, 0)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2004772792]
 transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, 0, 0)
