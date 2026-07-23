@@ -21,6 +21,12 @@ shape = SubResource("CapsuleShape3D_iwtcp")
 [node name="Camera3D" type="Camera3D" parent="CharacterBody3D" unique_id=1279289297]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5601578, 0)
 
+[node name="CoyoteTime" type="Timer" parent="CharacterBody3D" unique_id=2021660175]
+one_shot = true
+
+[node name="JumpBuffer" type="Timer" parent="CharacterBody3D" unique_id=1221272764]
+one_shot = true
+
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2004772792]
 transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, 0, 0)
 
@@ -36,3 +42,11 @@ transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
 shape = SubResource("BoxShape3D_iwtcp")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D2" unique_id=520590439]
+
+[node name="StaticBody3D3" type="StaticBody3D" parent="." unique_id=1009736728]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 14.647482, -2.261291, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D3" unique_id=1669270099]
+shape = SubResource("BoxShape3D_iwtcp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D3" unique_id=2141524589]

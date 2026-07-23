@@ -3,28 +3,55 @@ extends CharacterBody3D
 
 const SPEED = 8
 const RUN_SPEED = 15
-const GRAVITY = 60
-const JUMP_SPEED = 21
+const GRAVITY = 63
+const JUMP_SPEED = 20
 
 const mouse_sensitivity = 0.002
+
+@onready var coyote_time: Timer = $CoyoteTime
+@onready var jump_buffer: Timer = $JumpBuffer
+
+var actually_jumping = false
 
 func _ready():
 	velocity.y = -GRAVITY
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func is_jump_buffer_active():
+	return not jump_buffer.is_stopped()
+
+func is_coyote_time_active():
+	return not coyote_time.is_stopped()
 
 func _physics_process(delta: float) -> void:
 	var speed = SPEED
 	if Input.is_action_pressed("run"): 
 		speed = RUN_SPEED
 
+	if is_on_floor() or is_on_wall():
+		actually_jumping = false
+
+
+	if Input.is_action_just_pressed("jump"):
+		jump_buffer.start(0.1)
+
 	if is_on_floor():
 		velocity.y = 0
-		if Input.is_action_just_pressed("jump"):
-			velocity.y = JUMP_SPEED
+		coyote_time.start(0.1)
 
 	else: 
+		if velocity.y > 0 and Input.is_action_just_released("jump") and actually_jumping == true:
+			actually_jumping = false
+			velocity.y *= 0.5
 		# velocity = Vector3(0, lerp(velocity.y, -GRAVITY, 0.05), 0)
 		velocity.y -= GRAVITY * delta
+
+	if is_coyote_time_active() and is_jump_buffer_active():
+		coyote_time.stop()
+		jump_buffer.stop()
+		velocity.y = JUMP_SPEED
+		actually_jumping = true
 
 	var input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var movement_dir = transform.basis * Vector3(input.x, 0, input.y)
