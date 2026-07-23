@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://btbl5xth7ckpg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iwtcp"]
+
+[node name="Cube" type="StaticBody3D" unique_id=1340620091]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1707779509]
+shape = SubResource("BoxShape3D_iwtcp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1856908708]

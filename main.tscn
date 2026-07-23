@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://bgt2xse83j4b1"]
+
+[ext_resource type="PackedScene" uid="uid://det8iljip24bl" path="res://light.tscn" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dkpqtaf7tl2v1" path="res://player/character_body_3d.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://btbl5xth7ckpg" path="res://cube.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://dfhga1p3s8pdq" path="res://countdown.tscn" id="4_1bvp3"]
+[ext_resource type="Script" uid="uid://vjskhifwx5pq" path="res://killzone.gd" id="5_lquwl"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_h2yge"]
+sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
+
+[sub_resource type="Environment" id="Environment_1bvp3"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+sky = SubResource("Sky_h2yge")
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iwtcp"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_iwtcp"]
+
+[node name="3dGame" type="Node3D" unique_id=228291927]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1552625213]
+environment = SubResource("Environment_1bvp3")
+
+[node name="DirectionalLight3D" parent="." unique_id=2060148455 instance=ExtResource("1_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 0.6014961, 0.7988757, 0, -0.7988757, 0.6014961, -15.755198, 31.42242, 0)
+
+[node name="CharacterBody3D" parent="." unique_id=1611494537 instance=ExtResource("1_ig7tw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.045301, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2004772792]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1748557428]
+shape = SubResource("BoxShape3D_iwtcp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D" unique_id=1694173176]
+
+[node name="Cube" parent="." unique_id=1340620091 instance=ExtResource("2_0xm2m")]
+
+[node name="Cube2" type="StaticBody3D" parent="." unique_id=1009736728]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 14.647482, -2.261291, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube2" unique_id=1669270099]
+shape = SubResource("BoxShape3D_iwtcp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Cube2" unique_id=2141524589]
+
+[node name="Cube3" type="StaticBody3D" parent="." unique_id=1196128607]
+transform = Transform3D(100, 0, 0, 0, 10, 0, 0, 0, 10, 6.2913246, 5.2367806, 23.372528)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube3" unique_id=1455309243]
+shape = SubResource("BoxShape3D_iwtcp")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Cube3" unique_id=1584647700]
+
+[node name="Countdown" parent="." unique_id=1459817921 instance=ExtResource("4_1bvp3")]
+
+[node name="Killzone" type="Area3D" parent="." unique_id=171329841]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -30, 0)
+script = ExtResource("5_lquwl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Killzone" unique_id=1528685061]
+shape = SubResource("WorldBoundaryShape3D_iwtcp")
+
+[connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]
