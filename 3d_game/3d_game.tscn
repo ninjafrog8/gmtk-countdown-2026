@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bgt2xse83j4b1"]
+
+[node name="3dGame" type="Node3D" unique_id=228291927]
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1565217323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.808502, 0, -13.873688)
+size = Vector3(32.683655, 1, 37.737854)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1279289297]
+transform = Transform3D(-0.99973035, -0.0014277777, 0.023177465, 0.009078302, 0.8946415, 0.44669265, -0.0213733, 0.44678265, -0.89438725, -1.6758347, 9.2536335, -27.756933)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2100495972]
+transform = Transform3D(1, 0, 0, 0, 0.60149616, 0.79887575, 0, -0.79887575, 0.60149616, -15.755198, 7.31435, 0)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=609328412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2256088, 4.0289383, -15.711765)
+size = Vector3(9.950684, 4.8721924, 7.8046875)

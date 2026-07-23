@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://dhsff1afkua1g"]
+
+[ext_resource type="Script" uid="uid://cx2h0a8grdqtr" path="res://tile_puzzle/turn_based_puzzle.gd" id="1_ppww5"]
+[ext_resource type="Script" uid="uid://vceo8ohg5uh3" path="res://tile_puzzle/player.gd" id="2_kq7d1"]
+
+[sub_resource type="Gradient" id="Gradient_sn4qd"]
+offsets = PackedFloat32Array(1)
+colors = PackedColorArray(1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_iwtcp"]
+gradient = SubResource("Gradient_sn4qd")
+width = 1
+
+[node name="TurnBasedPuzzle" type="Node2D" unique_id=416199522]
+
+[node name="Map" type="Node2D" parent="." unique_id=1147319246]
+position = Vector2(359, 91)
+script = ExtResource("1_ppww5")
+col1 = Color(1, 1, 1, 1)
+col2 = Color(0.17059621, 0.62610865, 0.16283384, 1)
+
+[node name="Square" type="Sprite2D" parent="Map" unique_id=926171735]
+visible = false
+scale = Vector2(50, 50)
+texture = SubResource("GradientTexture1D_iwtcp")
+
+[node name="Square" type="Sprite2D" parent="." unique_id=15133156 node_paths=PackedStringArray("world")]
+modulate = Color(0.39621377, 0.1504921, 0.90837395, 1)
+z_index = 1
+scale = Vector2(40, 40)
+texture = SubResource("GradientTexture1D_iwtcp")
+script = ExtResource("2_kq7d1")
+world = NodePath("../Map")
