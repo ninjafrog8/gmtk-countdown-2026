@@ -10,11 +10,21 @@ signal start_countdown(image, time, type)
 
 signal countdown_timeout
 
-var current_level = 0
+var current_level = 1
 @onready var levels = ["res://main.tscn", "res://level1.tscn"]
 
+var images = {
+	&"speed": preload("res://assets/speed.png"),
+	&"death": preload("res://assets/death.svg"),
+	&"jump": preload("res://assets/jump.png")
+}
+
+func countdown(type_, seconds):
+	start_countdown.emit(images[type_], seconds, type_)
 
 func _ready():
+	# current_level = levels.find(get_tree().current_scene)
+
 	add_child(timer)
 
 	timer.one_shot = true
@@ -32,9 +42,9 @@ func _ready():
 		timer.start(time)
 	)
 
-
 	change_level.connect(func (): 
 		current_level += 1
+
 		var level
 		if current_level < levels.size():
 			level = levels[current_level]

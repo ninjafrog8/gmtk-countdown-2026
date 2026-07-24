@@ -15,5 +15,4 @@ func _ready():
 
 func _process(delta):
 
-	label.text = str(timer.time_left).pad_decimals(2)
-
+	label.text = "in " + str(timer.time_left).pad_decimals(2)

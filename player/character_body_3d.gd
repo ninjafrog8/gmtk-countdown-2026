@@ -32,12 +32,12 @@ func is_input_allowed():
 	return disable_input.is_stopped()
 
 func is_coyote_time_active(type):
-	return not coyote_time.is_stopped() and last_on_floor_or_wall == type
+	return not coyote_time.is_stopped() and (last_on_floor_or_wall == type or last_on_floor_or_wall == "any")
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		last_on_floor_or_wall = "floor"
-		velocity.y = 0
+		velocity.y = max(0, velocity.y)
 
 		actually_jumping = false
 		coyote_time.start(0.1)
@@ -103,10 +103,23 @@ func _input(event: InputEvent) -> void:
 
 
 func on_collect_item(type: StringName):
-	print("recieved signal")
-	if type == &"speed":
-		print("recieved speed")
-		var old_speed = max_speed
-		max_speed = MAX_SPEED * 2
-		await get_tree().create_timer(2).timeout
-		max_speed = old_speed
+	match type:
+		&"speed":
+			print("recieved speed")
+			var old_speed = max_speed
+			max_speed = MAX_SPEED * 2
+			await get_tree().create_timer(2).timeout
+			max_speed = old_speed
+		&"death":
+			get_tree().reload_current_scene.call_deferred()
+		&"jump":
+			if velocity.y > 0.5 * JUMP_SPEED:
+				velocity.y += JUMP_SPEED
+			else:
+				velocity.y = JUMP_SPEED 
+			velocity.x *= 3
+			velocity.z *= 3
+			
+
+
+

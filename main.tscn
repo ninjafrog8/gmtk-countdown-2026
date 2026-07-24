@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dkpqtaf7tl2v1" path="res://player/character_body_3d.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b4siw6y40eh3r" path="res://killzone.tscn" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://b453y0o0ifbnc" path="res://hud.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://dky5rclvlv70r" path="res://levels.gd" id="7_5vw27"]
 [ext_resource type="PackedScene" uid="uid://15gl08c52pbl" path="res://next_level.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://btbl5xth7ckpg" path="res://cube.tscn" id="9_kek77"]
 
@@ -77,3 +78,6 @@ transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 10, 10, -6, 75)
 
 [node name="Cube6" parent="." unique_id=1128542127 instance=ExtResource("9_kek77")]
 transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, 0, -12)
+
+[node name="Levels" type="Node" parent="." unique_id=1425469326]
+script = ExtResource("7_5vw27")
