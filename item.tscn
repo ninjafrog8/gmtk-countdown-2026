@@ -1,15 +1,17 @@
 [gd_scene format=3 uid="uid://b0wsksinmly8d"]
 
 [ext_resource type="Script" uid="uid://ccu70si7nqy34" path="res://item.gd" id="1_tnite"]
+[ext_resource type="Texture2D" uid="uid://c223kgmqibc6e" path="res://assets/jump.png" id="2_ttk8k"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_iwtcp"]
 
 [node name="Item" type="Area3D" unique_id=876519895]
 script = ExtResource("1_tnite")
-type = &"speed"
 
 [node name="Sprite" type="Sprite3D" parent="." unique_id=1636173107]
+pixel_size = 0.002
 billboard = 1
+texture = ExtResource("2_ttk8k")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1518953323]
 

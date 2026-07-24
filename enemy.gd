@@ -37,4 +37,3 @@ func _process(delta: float) -> void:
 
 	player_dir = -diff.angle() + PI/2
 	skel.rotation.y = -diff.angle() + PI/2
-	print(rad_to_deg(diff.angle()))
