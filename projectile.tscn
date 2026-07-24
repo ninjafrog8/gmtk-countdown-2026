@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://0rymex6udr47"]
+
+[ext_resource type="Script" uid="uid://dfqus4bnj0ehv" path="res://projectile.gd" id="1_dgwo2"]
+[ext_resource type="Shape3D" uid="uid://d0qatogd3suse" path="res://projectile_shape.tres" id="2_sxmqc"]
+[ext_resource type="Material" uid="uid://dukl5fxq5dw80" path="res://accent_colour.tres" id="3_2xblw"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_nursp"]
+material = ExtResource("3_2xblw")
+radius = 0.3
+height = 1.0
+
+[node name="Projectile" type="Area3D" unique_id=302528377]
+visible = false
+script = ExtResource("1_dgwo2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=647803747]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+shape = ExtResource("2_sxmqc")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1423406050]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_nursp")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,1 +1,40 @@
 extends Node3D
+class_name Enemy
+
+var player = null
+
+@onready var anim : AnimationPlayer = $"UAL2_Standard/AnimationPlayer"
+@onready var skel : Node3D = $UAL2_Standard
+@onready var timer: Timer = $Timer
+@onready var proj: Projectile = $Projectile
+
+var player_dir: float
+
+func set_player(player_: Player):
+	player = player_
+
+func shoot_projectile():
+	var new = proj.duplicate()
+	new.visible = true
+	new.target = player.global_position
+	get_tree().root.add_child(new)
+	new.global_position = proj.global_position
+	new.init()
+
+func _ready():
+
+	anim.play(&"OverhandThrow")
+	Game.player_exists.connect(set_player)
+
+	await get_tree().create_timer(0.2).timeout
+	timer.start(1.3333)
+	timer.timeout.connect(shoot_projectile)
+
+func _process(delta: float) -> void:
+
+	var player_position = player.global_position
+	var diff := Vector2(player_position.x - global_position.x, player_position.z - global_position.z)
+
+	player_dir = -diff.angle() + PI/2
+	skel.rotation.y = -diff.angle() + PI/2
+	print(rad_to_deg(diff.angle()))

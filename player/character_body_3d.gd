@@ -34,6 +34,10 @@ func is_input_allowed():
 func is_coyote_time_active(type):
 	return not coyote_time.is_stopped() and (last_on_floor_or_wall == type or last_on_floor_or_wall == "any")
 
+func _process(delta):
+	Game.player_exists.emit(self)
+
+
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		last_on_floor_or_wall = "floor"
