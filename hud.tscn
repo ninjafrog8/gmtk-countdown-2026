@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b453y0o0ifbnc"]
+
+[ext_resource type="Script" uid="uid://whj1vacmqqi5" path="res://hud.gd" id="1_8sq4i"]
+[ext_resource type="LabelSettings" uid="uid://b8gvypek5xlxx" path="res://new_label_settings.tres" id="2_8sq4i"]
+[ext_resource type="Texture2D" uid="uid://dx2deyqtqpxra" path="res://assets/death.svg" id="2_640wx"]
+
+[node name="Control" type="Control" unique_id=1289878667]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_8sq4i")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1882695232]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -80.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=1019713556]
+layout_mode = 2
+texture = ExtResource("2_640wx")
+expand_mode = 2
+
+[node name="Label" type="Label" parent="HBoxContainer" unique_id=937523822]
+layout_mode = 2
+text = "time"
+label_settings = ExtResource("2_8sq4i")
+
+[node name="Timer" type="Timer" parent="." unique_id=1784723375]
+one_shot = true

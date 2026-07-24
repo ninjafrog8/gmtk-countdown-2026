@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://det8iljip24bl" path="res://light.tscn" id="1_h2yge"]
 [ext_resource type="PackedScene" uid="uid://dkpqtaf7tl2v1" path="res://player/character_body_3d.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b4siw6y40eh3r" path="res://killzone.tscn" id="5_lquwl"]
+[ext_resource type="PackedScene" uid="uid://b453y0o0ifbnc" path="res://hud.tscn" id="6_7mycd"]
 [ext_resource type="PackedScene" uid="uid://15gl08c52pbl" path="res://next_level.tscn" id="7_272bh"]
 [ext_resource type="PackedScene" uid="uid://btbl5xth7ckpg" path="res://cube.tscn" id="9_kek77"]
 
@@ -15,11 +16,9 @@ sky_material = SubResource("ProceduralSkyMaterial_0xm2m")
 
 [sub_resource type="Environment" id="Environment_1bvp3"]
 background_mode = 1
-background_color = Color(1, 1, 1, 1)
+background_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
 sky = SubResource("Sky_lquwl")
 glow_enabled = true
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_iwtcp"]
 
 [node name="3dGame" type="Node3D" unique_id=228291927]
 
@@ -31,14 +30,6 @@ transform = Transform3D(1, 0, 0, 0, 0.60149616, 0.79887575, 0, -0.79887575, 0.60
 
 [node name="CharacterBody3D" parent="." unique_id=1611494537 instance=ExtResource("1_ig7tw")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, -40)
-
-[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2004772792]
-transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, 0, -12)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1748557428]
-shape = SubResource("BoxShape3D_iwtcp")
-
-[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D" unique_id=1694173176]
 
 [node name="Killzone" parent="." unique_id=2062853578 instance=ExtResource("5_lquwl")]
 
@@ -68,23 +59,21 @@ transform = Transform3D(2, 0, 0, 0, 20, 0, 0, 0, 40, -10, 3.3465195, 55.081543)
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 30, 0, 0, 25)
 
 [node name="Cube4" parent="." unique_id=747702930 instance=ExtResource("9_kek77")]
-transform = Transform3D(30, 0, 0, 0, 10, 0, 0, 0, 5, 0, -1.5153542, -11.749111)
+transform = Transform3D(30, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1, -12)
 
 [node name="Cube5" parent="." unique_id=1597408310 instance=ExtResource("9_kek77")]
 transform = Transform3D(7, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, -37.000114)
-
-[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1128361036]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 10, 10, -6, 75)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=32835314]
-transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 0)
-shape = SubResource("BoxShape3D_iwtcp")
-
-[node name="CSGBox3D" type="CSGBox3D" parent="StaticBody3D2" unique_id=1101470632]
-transform = Transform3D(0.99999976, 0, 0, 0, 1, 0, 0, 0, 0.99999976, 0, 0, 0)
 
 [node name="SHIFT_TO_RUN2" type="Label3D" parent="." unique_id=267426266]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 40)
 billboard = 1
 text = "- RUN ON THE WALL TO SLIDE
 SPACE to WALL-JUMP"
+
+[node name="HUD" parent="." unique_id=1289878667 instance=ExtResource("6_7mycd")]
+
+[node name="Cube" parent="." unique_id=1340620091 instance=ExtResource("9_kek77")]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 10, 10, -6, 75)
+
+[node name="Cube6" parent="." unique_id=1128542127 instance=ExtResource("9_kek77")]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, 0, -12)
