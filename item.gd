@@ -10,12 +10,14 @@ func _ready():
 	sprite.pixel_size = 1.0 / image.get_width()
 
 
+func emit_item():
+	Game.on_collect_item.emit(type)
+	print("emitted collect item")
+
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body is Player:
-		Game.on_collect_item.emit(type)
-
-		Game.countdown_image.emit(image)
-		Game.countdown_set.emit(10)
+		Game.start_countdown.emit(image, 5, type)
+		print("connected signal")
 
 		queue_free()

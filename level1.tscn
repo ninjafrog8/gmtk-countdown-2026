@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://vxb16pw6soi7" path="res://assets/speed.png" id="5_mx85b"]
 [ext_resource type="PackedScene" uid="uid://15gl08c52pbl" path="res://next_level.tscn" id="6_hx44q"]
 [ext_resource type="PackedScene" uid="uid://btbl5xth7ckpg" path="res://cube.tscn" id="7_n8vhr"]
+[ext_resource type="PackedScene" uid="uid://dklfwf45uxulf" path="res://next_event_billboard.tscn" id="8_usj0q"]
+[ext_resource type="PackedScene" uid="uid://3xlece8xmyr5" path="res://countdown_billboard.tscn" id="9_5j5gb"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eqrsh"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -20,6 +22,17 @@ background_mode = 1
 background_color = Color(1, 1, 1, 1)
 sky = SubResource("Sky_h2yge")
 glow_enabled = true
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_mx85b"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hx44q"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_mx85b")
+
+[sub_resource type="QuadMesh" id="QuadMesh_n8vhr"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_hx44q")
 
 [node name="Level1" type="Node3D" unique_id=1391049898]
 
@@ -35,11 +48,21 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2
 [node name="Killzone" parent="." unique_id=2062853578 instance=ExtResource("3_usj0q")]
 
 [node name="Item" parent="." unique_id=876519895 instance=ExtResource("4_5j5gb")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4829888, 13.725084)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4829888, -28.160383)
 image = ExtResource("5_mx85b")
 
 [node name="NextLevel" parent="." unique_id=1295327898 instance=ExtResource("6_hx44q")]
-transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, 25, -5, 75)
+transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, 25, 14.223312, -130.45459)
 
 [node name="Cube5" parent="." unique_id=666139635 instance=ExtResource("7_n8vhr")]
 transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, -37.000114)
+
+[node name="Cube6" parent="." unique_id=1340620091 instance=ExtResource("7_n8vhr")]
+transform = Transform3D(20, 0, 0, 0, 80, 0, 0, 0, 20, -22.453884, -16.112251, -1.7249336)
+
+[node name="MeshInstance3D2" parent="." unique_id=1625303882 instance=ExtResource("8_usj0q")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 13.887749, -13.77663)
+mesh = SubResource("QuadMesh_n8vhr")
+
+[node name="MeshInstance3D" parent="." unique_id=1377299588 instance=ExtResource("9_5j5gb")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 3.8877487, -13.77663)

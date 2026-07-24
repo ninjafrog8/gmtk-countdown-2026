@@ -11,7 +11,7 @@ func _ready():
 	mesh.material.albedo_texture = texture
 	mesh.material.albedo_texture.viewport_path = get_node("SubViewport").get_path()
 
-	Game.countdown_set.connect(func(time):
+	Game.start_countdown.connect(func(__, time, ___):
 		timer.start(time)
 	)
 

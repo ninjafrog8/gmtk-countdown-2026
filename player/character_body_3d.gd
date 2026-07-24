@@ -38,15 +38,17 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		last_on_floor_or_wall = "floor"
 		velocity.y = 0
+
+		actually_jumping = false
+		coyote_time.start(0.1)
 	elif is_on_wall():
 		if velocity.y < -3:
 			velocity.y = -3
 		last_on_floor_or_wall = "wall"
 		wall_col_data = get_wall_normal()
 
-	if is_on_floor() or is_on_wall():
 		actually_jumping = false
-		coyote_time.start(0.1)
+		coyote_time.start(0.25)
 
 	if Input.is_action_just_pressed("jump"):
 		jump_buffer.start(0.1)
@@ -101,7 +103,9 @@ func _input(event: InputEvent) -> void:
 
 
 func on_collect_item(type: StringName):
+	print("recieved signal")
 	if type == &"speed":
+		print("recieved speed")
 		var old_speed = max_speed
 		max_speed = MAX_SPEED * 2
 		await get_tree().create_timer(2).timeout

@@ -10,6 +10,6 @@ func _ready():
 	mesh.material.albedo_texture = texture
 	mesh.material.albedo_texture.viewport_path = get_node("SubViewport").get_path()
 
-	Game.countdown_image.connect(func(img):
+	Game.start_countdown.connect(func(img, __, ___):
 		rect.texture = img
 	)

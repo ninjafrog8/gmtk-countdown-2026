@@ -3,14 +3,36 @@ extends Node
 signal change_level
 signal on_collect_item(type)
 
-signal countdown_image(image)
-signal countdown_set(value)
+@onready var timer: Timer = Timer.new()
+
+var type = null
+signal start_countdown(image, time, type)
+
+signal countdown_timeout
 
 var current_level = 0
-@onready var levels = ["res://main.tscn", "res://cube.tscn"]
+@onready var levels = ["res://main.tscn", "res://level1.tscn"]
 
 
 func _ready():
+	add_child(timer)
+
+	timer.one_shot = true
+	timer.autostart = false
+
+	timer.timeout.connect(func():
+		countdown_timeout.emit()
+		on_collect_item.emit(type)
+
+		print("timeout")
+	)
+	start_countdown.connect(func(image, time, _type):
+		type = _type
+		print("timer set for", time)
+		timer.start(time)
+	)
+
+
 	change_level.connect(func (): 
 		current_level += 1
 		var level
