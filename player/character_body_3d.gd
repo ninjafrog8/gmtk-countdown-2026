@@ -2,11 +2,11 @@ extends CharacterBody3D
 class_name Player
 
 
-const SPEED = 7
-const MAX_SPEED = 17
+const SPEED = 17
+const MAX_SPEED = 30
 var max_speed = MAX_SPEED
-const GRAVITY = 63
-const JUMP_SPEED = 20
+const GRAVITY = 80
+const JUMP_SPEED = 30
 
 # const mouse_sensitivity = 0.002
 const mouse_sensitivity = 0.01
@@ -68,9 +68,9 @@ func _physics_process(delta: float) -> void:
 	elif is_coyote_time_active("wall") and is_jump_buffer_active() and is_input_allowed():
 		coyote_time.stop()
 		jump_buffer.stop()
-		velocity = (wall_col_data + Vector3.UP * 0.7).normalized() * JUMP_SPEED * 1.1
+		velocity = (wall_col_data + Vector3.UP * 0.5).normalized() * JUMP_SPEED 
 		actually_jumping = true
-		disable_input.start(0.04)
+		disable_input.start(0.1)
 
 
 	var speed = SPEED
@@ -114,11 +114,11 @@ func on_collect_item(type: StringName):
 			get_tree().reload_current_scene.call_deferred()
 		&"jump":
 			if velocity.y > 0.5 * JUMP_SPEED:
-				velocity.y += JUMP_SPEED
+				velocity.y += JUMP_SPEED * 0.7
 			else:
 				velocity.y = JUMP_SPEED 
-			velocity.x *= 3
-			velocity.z *= 3
+			velocity.x *= 2.5
+			velocity.z *= 2.5
 			
 
 
