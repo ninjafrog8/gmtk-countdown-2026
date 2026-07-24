@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dklfwf45uxulf"]
+
+[ext_resource type="Script" uid="uid://divcww47axub4" path="res://next_event_billboard.gd" id="1_rki03"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_lybog"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tcbgj"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_lybog")
+
+[sub_resource type="QuadMesh" id="QuadMesh_g0n7v"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_tcbgj")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_g0n7v"]
+viewport_path = NodePath("SubViewport")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" unique_id=1625303882]
+mesh = SubResource("QuadMesh_g0n7v")
+script = ExtResource("1_rki03")
+texture = SubResource("ViewportTexture_g0n7v")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=505199298]
+
+[node name="TextureRect" type="TextureRect" parent="SubViewport" unique_id=1630248173]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

@@ -4,8 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dkpqtaf7tl2v1" path="res://player/character_body_3d.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://b4siw6y40eh3r" path="res://killzone.tscn" id="5_lquwl"]
 [ext_resource type="PackedScene" uid="uid://b0wsksinmly8d" path="res://item.tscn" id="6_7mycd"]
-[ext_resource type="Script" uid="uid://djhc585y4ppaq" path="res://countdown_billboard.gd" id="6_272bh"]
-[ext_resource type="Script" uid="uid://divcww47axub4" path="res://next_event_billboard.gd" id="7_5vw27"]
+[ext_resource type="PackedScene" uid="uid://3xlece8xmyr5" path="res://countdown_billboard.tscn" id="6_272bh"]
+[ext_resource type="PackedScene" uid="uid://dklfwf45uxulf" path="res://next_event_billboard.tscn" id="7_5vw27"]
 [ext_resource type="PackedScene" uid="uid://15gl08c52pbl" path="res://next_level.tscn" id="7_272bh"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0xm2m"]
@@ -34,29 +34,25 @@ width = 1
 [sub_resource type="ViewportTexture" id="ViewportTexture_272bh"]
 viewport_path = NodePath("MeshInstance3D/SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_272bh"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5vw27"]
 resource_local_to_scene = true
 albedo_texture = SubResource("ViewportTexture_272bh")
 
-[sub_resource type="QuadMesh" id="QuadMesh_272bh"]
+[sub_resource type="QuadMesh" id="QuadMesh_kek77"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_272bh")
+material = SubResource("StandardMaterial3D_5vw27")
 size = Vector2(4, 4)
 
-[sub_resource type="LabelSettings" id="LabelSettings_lquwl"]
-font_size = 96
-font_color = Color(0, 0, 0, 1)
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_7mycd"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_4c57u"]
 viewport_path = NodePath("MeshInstance3D2/SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7mycd"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_efxa6"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_7mycd")
+albedo_texture = SubResource("ViewportTexture_4c57u")
 
-[sub_resource type="QuadMesh" id="QuadMesh_7mycd"]
+[sub_resource type="QuadMesh" id="QuadMesh_dg77c"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_7mycd")
+material = SubResource("StandardMaterial3D_efxa6")
 size = Vector2(4, 4)
 
 [node name="3dGame" type="Node3D" unique_id=228291927]
@@ -94,50 +90,10 @@ text = "WASD to MOVE
 SPACE to JUMP or WALLJUMP
 SHIFT to RUN"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=559825117]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.792185, 6.1370306, -0.74557686)
-mesh = SubResource("QuadMesh_272bh")
-script = ExtResource("6_272bh")
+[node name="Countdown" parent="." unique_id=1377299588 instance=ExtResource("6_272bh")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 5.792185, 6.1370306, -0.74557686)
+mesh = SubResource("QuadMesh_kek77")
 
-[node name="SubViewport" type="SubViewport" parent="MeshInstance3D" unique_id=1875679799]
-
-[node name="Control" type="Control" parent="MeshInstance3D/SubViewport" unique_id=1063712794]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Label" type="Label" parent="MeshInstance3D/SubViewport/Control" unique_id=1264393298]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -7.5
-offset_top = -11.5
-offset_right = 7.5
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "hellos"
-label_settings = SubResource("LabelSettings_lquwl")
-
-[node name="Timer" type="Timer" parent="MeshInstance3D" unique_id=292752380]
-one_shot = true
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=547291725]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 10.178901, 6.1370306, 5.8294373)
-mesh = SubResource("QuadMesh_7mycd")
-script = ExtResource("7_5vw27")
-
-[node name="SubViewport" type="SubViewport" parent="MeshInstance3D2" unique_id=257331184]
-
-[node name="TextureRect" type="TextureRect" parent="MeshInstance3D2/SubViewport" unique_id=1954595287]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="NextEvent" parent="." unique_id=1625303882 instance=ExtResource("7_5vw27")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, 10.178901, 6.1370306, 5.8294373)
+mesh = SubResource("QuadMesh_dg77c")
