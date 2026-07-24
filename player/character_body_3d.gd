@@ -2,8 +2,8 @@ extends CharacterBody3D
 class_name Player
 
 
-const SPEED = 4
-const MAX_SPEED = 15
+const SPEED = 7
+const MAX_SPEED = 17
 var max_speed = MAX_SPEED
 const GRAVITY = 63
 const JUMP_SPEED = 20
@@ -38,8 +38,9 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		last_on_floor_or_wall = "floor"
 		velocity.y = 0
-	elif is_on_wall_only():
-		velocity.y = clamp(velocity.y, -1, 1)
+	elif is_on_wall():
+		if velocity.y < -3:
+			velocity.y = -3
 		last_on_floor_or_wall = "wall"
 		wall_col_data = get_wall_normal()
 
@@ -65,9 +66,9 @@ func _physics_process(delta: float) -> void:
 	elif is_coyote_time_active("wall") and is_jump_buffer_active() and is_input_allowed():
 		coyote_time.stop()
 		jump_buffer.stop()
-		velocity = (wall_col_data + Vector3.UP * 0.9).normalized() * JUMP_SPEED
+		velocity = (wall_col_data + Vector3.UP * 0.7).normalized() * JUMP_SPEED * 1.1
 		actually_jumping = true
-		disable_input.start(0.07)
+		disable_input.start(0.04)
 
 
 	var speed = SPEED

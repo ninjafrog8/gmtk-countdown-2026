@@ -5,7 +5,10 @@ class_name Item
 @export var image: Texture2D
 
 func _ready():
+	var sprite = $Sprite
 	$"Sprite".texture = image
+	sprite.pixel_size = 1.0 / image.get_width()
+
 
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
