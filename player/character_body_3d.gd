@@ -21,8 +21,17 @@ var last_on_floor_or_wall = "wall"
 
 var actually_jumping = false
 @onready var blue = preload("res://blue.tres")
+@onready var audio: AudioStreamPlayer3D = $Audio
+
+@onready var audio_timer: Timer = $AudioTimer
+
+var footstep_sounds = []
+var num_footsteps = 10
 
 func _ready():
+	for i in range(num_footsteps):
+		footstep_sounds.push_back(load("res://assets/audio/footstep0" + str(i) + ".ogg"))
+
 	proj.attacking = &"Enemy"
 	var s : MeshInstance3D = proj.get_node("Area3D/MeshInstance3D")
 	s.material_override = blue
@@ -53,11 +62,25 @@ func _process(delta):
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
+
+
+		var vel = velocity.x ** 2 + velocity.z ** 2 
+
+		var time = 3.9 if Input.is_action_pressed("run") else 3.6
+		if vel > 10 and audio.playing == false and audio_timer.time_left < time:
+
+			var rand = randi_range(0, num_footsteps - 1)
+			audio.stream = footstep_sounds[rand]
+			audio.play()
+			audio_timer.start()
+			audio.pitch_scale = randf_range(0.85, 1.15)
+
 		last_on_floor_or_wall = "floor"
 		velocity.y = max(0, velocity.y)
 
 		actually_jumping = false
 		coyote_time.start(0.1)
+
 	elif is_on_wall():
 		if velocity.y < -3:
 			velocity.y = -3

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bi0sdevhqf6qn" path="res://player/character_body_3d.gd" id="1_5kvr3"]
 [ext_resource type="PackedScene" uid="uid://0rymex6udr47" path="res://projectile.tscn" id="2_fdwhq"]
+[ext_resource type="AudioStream" uid="uid://ce0mjfwpq06va" path="res://assets/audio/footstep_concrete_000.ogg" id="3_lgs2a"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwtcp"]
 radius = 0.7
@@ -43,7 +44,14 @@ one_shot = true
 one_shot = true
 
 [node name="Projectile" parent="." unique_id=302528377 instance=ExtResource("2_fdwhq")]
-collision_layer = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=987132202]
 mesh = SubResource("CapsuleMesh_ds2lj")
+
+[node name="Audio" type="AudioStreamPlayer3D" parent="." unique_id=182270454]
+stream = ExtResource("3_lgs2a")
+volume_db = -34.717
+
+[node name="AudioTimer" type="Timer" parent="." unique_id=1016686453]
+wait_time = 4.0
+one_shot = true
