@@ -11,13 +11,14 @@ signal start_countdown(image, time, type)
 signal countdown_timeout
 signal player_exists(player)
 
-var current_level = 1
+var current_level = 2
 @onready var levels = ["res://main.tscn", "res://level1.tscn"]
 
 var images = {
 	&"speed": preload("res://assets/speed.png"),
 	&"death": preload("res://assets/death.svg"),
-	&"jump": preload("res://assets/jump.png")
+	&"jump": preload("res://assets/jump.png"),
+	&"shoot": preload("res://assets/icon.svg")
 }
 
 func countdown(type_, seconds):

@@ -1,5 +1,5 @@
 [gd_resource type="CapsuleShape3D" format=3 uid="uid://d0qatogd3suse"]
 
 [resource]
-radius = 0.1
+radius = 0.25
 height = 1.0

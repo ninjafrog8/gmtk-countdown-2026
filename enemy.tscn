@@ -4,7 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://dm0wetk2mo2ph" path="res://assets/UAL2_Standard.glb" id="2_iifgy"]
 [ext_resource type="PackedScene" uid="uid://0rymex6udr47" path="res://projectile.tscn" id="3_epg4t"]
 
-[node name="Enemy" type="Node3D" unique_id=457445010]
+[sub_resource type="BoxShape3D" id="BoxShape3D_iwtcp"]
+size = Vector3(2, 5, 2)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=114636836]
 script = ExtResource("1_qi2p4")
 
 [node name="UAL2_Standard" parent="." unique_id=1869226751 instance=ExtResource("2_iifgy")]
@@ -74,5 +77,9 @@ wait_time = 1.333
 
 [node name="Projectile" parent="." unique_id=302528377 instance=ExtResource("3_epg4t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4, 1)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=309242561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.7, 0)
+shape = SubResource("BoxShape3D_iwtcp")
 
 [editable path="UAL2_Standard"]

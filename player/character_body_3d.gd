@@ -17,9 +17,14 @@ var last_on_floor_or_wall = "wall"
 @onready var jump_buffer: Timer = $JumpBuffer
 @onready var disable_input: Timer = $DisableInput
 
+@onready var proj: Projectile = $Projectile
+
 var actually_jumping = false
 
 func _ready():
+	proj.attacking = &"Enemy"
+	var r: CapsuleShape3D = proj.get_node("CollisionShape3D").shape
+	r.radius = 0.3
 	velocity.y = -GRAVITY
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -124,6 +129,12 @@ func on_collect_item(type: StringName):
 			velocity.x *= 2.5
 			velocity.z *= 2.5
 			
+		&"shoot":
+			var new = proj.duplicate()
+			new.attacking = &"Enemy"
+			new.visible = true
 
-
-
+			new.target = $Camera3D.global_position + $Camera3D.global_transform.basis.z * -100
+			get_tree().root.add_child(new)
+			new.global_position = $Camera3D.global_position
+			new.init()

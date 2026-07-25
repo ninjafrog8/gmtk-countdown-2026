@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://whj1vacmqqi5" path="res://hud.gd" id="1_8sq4i"]
 [ext_resource type="LabelSettings" uid="uid://b8gvypek5xlxx" path="res://new_label_settings.tres" id="2_8sq4i"]
 [ext_resource type="Texture2D" uid="uid://dx2deyqtqpxra" path="res://assets/death.svg" id="2_640wx"]
+[ext_resource type="Texture2D" uid="uid://cs8owg1d5i1sl" path="res://assets/crosshair.svg" id="4_640wx"]
 
 [node name="Control" type="Control" unique_id=1289878667]
 layout_mode = 3
@@ -44,3 +45,18 @@ offset_left = 1152.0
 offset_top = 581.0
 offset_right = 1152.0
 offset_bottom = 648.0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=196298056]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=1657615795]
+custom_minimum_size = Vector2(10, 10)
+layout_mode = 2
+texture = ExtResource("4_640wx")
+expand_mode = 2
+stretch_mode = 4

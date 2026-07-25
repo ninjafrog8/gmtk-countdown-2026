@@ -27,32 +27,32 @@ background_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
 sky = SubResource("Sky_h2yge")
 glow_enabled = true
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_s77qv"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_xbcdb"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5hnhx"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s77qv"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_s77qv")
+albedo_texture = SubResource("ViewportTexture_xbcdb")
 
-[sub_resource type="QuadMesh" id="QuadMesh_78pok"]
+[sub_resource type="QuadMesh" id="QuadMesh_5hnhx"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_5hnhx")
+material = SubResource("StandardMaterial3D_s77qv")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_78pok"]
+viewport_path = NodePath("SubViewport")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_lvfll"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_jcnlr"]
-viewport_path = NodePath("SubViewport")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5kfcu"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jcnlr"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_jcnlr")
+albedo_texture = SubResource("ViewportTexture_lvfll")
 
-[sub_resource type="QuadMesh" id="QuadMesh_i558w"]
+[sub_resource type="QuadMesh" id="QuadMesh_5kfcu"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_5kfcu")
+material = SubResource("StandardMaterial3D_jcnlr")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_cuxq2"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_i558w"]
 viewport_path = NodePath("SubViewport")
 
 [node name="Level2" type="Node3D" unique_id=1391049898]
@@ -62,6 +62,7 @@ environment = SubResource("Environment_3l65w")
 script = ExtResource("1_xbcdb")
 
 [node name="Timer" type="Timer" parent="WorldEnvironment" unique_id=1586433617]
+wait_time = 1.5
 
 [node name="DirectionalLight3D" parent="." unique_id=2060148455 instance=ExtResource("1_eoq84")]
 transform = Transform3D(1, 0, 0, 0, 0.60149616, 0.79887575, 0, -0.79887575, 0.60149616, 5.1100655, 7.37998, -26.492332)
@@ -81,14 +82,14 @@ transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, -110, 5.2, 0)
 [node name="MeshInstance3D2" parent="." unique_id=1625303882 instance=ExtResource("7_lvfll")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 13.887749, -13.77663)
 visible = false
-mesh = SubResource("QuadMesh_78pok")
-texture = SubResource("ViewportTexture_lvfll")
+mesh = SubResource("QuadMesh_5hnhx")
+texture = SubResource("ViewportTexture_78pok")
 
 [node name="MeshInstance3D" parent="." unique_id=1377299588 instance=ExtResource("8_jcnlr")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 3.8877487, -13.77663)
 visible = false
-mesh = SubResource("QuadMesh_i558w")
-texture = SubResource("ViewportTexture_cuxq2")
+mesh = SubResource("QuadMesh_5kfcu")
+texture = SubResource("ViewportTexture_i558w")
 
 [node name="Control" parent="." unique_id=1289878667 instance=ExtResource("10_i558w")]
 

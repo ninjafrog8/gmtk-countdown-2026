@@ -1,8 +1,13 @@
 [gd_scene format=3 uid="uid://dkpqtaf7tl2v1"]
 
 [ext_resource type="Script" uid="uid://bi0sdevhqf6qn" path="res://player/character_body_3d.gd" id="1_5kvr3"]
+[ext_resource type="PackedScene" uid="uid://0rymex6udr47" path="res://projectile.tscn" id="2_fdwhq"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwtcp"]
+radius = 0.7
+height = 4.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ds2lj"]
 radius = 0.7
 height = 4.0
 
@@ -29,3 +34,8 @@ one_shot = true
 
 [node name="DisableInput" type="Timer" parent="." unique_id=266238147]
 one_shot = true
+
+[node name="Projectile" parent="." unique_id=302528377 instance=ExtResource("2_fdwhq")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=987132202]
+mesh = SubResource("CapsuleMesh_ds2lj")
