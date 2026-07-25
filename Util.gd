@@ -7,3 +7,14 @@ static func squish(group):
 	group.pivot_offset = group.size / 2.0
 	tween.tween_property(group, "scale", Vector2(1.2, 1.1), 0.1).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(group, "scale", Vector2(1.0, 1.0), 0.1)
+
+
+static func hide(group, unhide: bool = false):
+	var tween = group.create_tween()
+
+	group.pivot_offset = group.size / 2.
+	tween.tween_property(group, "scale", Vector2(1.0, 1.0 if unhide else 0.0), 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+static func display_num(time):
+	return str(ceil(time)).pad_decimals(0)
+

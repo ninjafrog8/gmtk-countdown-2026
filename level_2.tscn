@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://dkpqtaf7tl2v1" path="res://player/character_body_3d.tscn" id="2_yl73a"]
 [ext_resource type="PackedScene" uid="uid://b4siw6y40eh3r" path="res://killzone.tscn" id="3_xbcdb"]
 [ext_resource type="PackedScene" uid="uid://b0wsksinmly8d" path="res://item.tscn" id="4_s77qv"]
-[ext_resource type="Texture2D" uid="uid://vxb16pw6soi7" path="res://assets/speed.png" id="5_5hnhx"]
 [ext_resource type="PackedScene" uid="uid://15gl08c52pbl" path="res://next_level.tscn" id="6_78pok"]
 [ext_resource type="PackedScene" uid="uid://dklfwf45uxulf" path="res://next_event_billboard.tscn" id="7_lvfll"]
 [ext_resource type="PackedScene" uid="uid://3xlece8xmyr5" path="res://countdown_billboard.tscn" id="8_jcnlr"]
@@ -77,8 +76,7 @@ collision_mask = 7
 
 [node name="Item" parent="." unique_id=876519895 instance=ExtResource("4_s77qv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4, 0)
-type = &"speed"
-image = ExtResource("5_5hnhx")
+type = &"jump"
 
 [node name="NextLevel" parent="." unique_id=1295327898 instance=ExtResource("6_78pok")]
 transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, -110, 5.2, 0)

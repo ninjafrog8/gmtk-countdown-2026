@@ -25,7 +25,7 @@ func update(string):
 
 func _process(delta: float) -> void:
 	if auto_sync:
-		update(str(timer.time_left).pad_decimals(0))
+		update(Util.display_num(timer.time_left))
 
 func squish():
 	Util.squish(label)

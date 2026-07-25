@@ -9,7 +9,9 @@ class_name HUD
 @onready var texture: TextureRect = $HBoxContainer/TextureRect
 
 func _ready():
+	group.scale.y = 0
 	Game.start_countdown.connect(func(img, time, ___):
+		Util.hide(group, true)
 		texture.texture = img
 		timer.start(time)
 	)
@@ -17,10 +19,13 @@ func _ready():
 
 func _process(delta):
 
-	label.text = "in " + str(timer.time_left).pad_decimals(0)
+	label.text = "in " + Util.display_num(timer.time_left)
 
 func squish():
-	Util.squish(group)
+	if timer.time_left <= 0.1:
+		Util.hide(group)
+	else:
+		Util.squish(group)
 	# group.pivot_offset = group.size / 2.0
 	#
 	# var tween = create_tween()

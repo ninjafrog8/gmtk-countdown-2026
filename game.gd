@@ -38,7 +38,7 @@ func _ready():
 
 	timer.timeout.connect(func():
 		countdown_timeout.emit()
-		on_collect_item.emit(type)
+		do_effect.emit(type)
 
 		print("timeout")
 	)

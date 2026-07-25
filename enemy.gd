@@ -16,8 +16,8 @@ func set_player(player_: Player):
 	player = player_
 
 func flip():
-
-	skel.scale.x = -skel.scale.x
+	pass
+	# skel.scale.x = -skel.scale.x
 
 func shoot_projectile():
 	var new = proj.duplicate()

@@ -2,10 +2,10 @@ extends Interactable
 class_name Item
 
 @export var type: StringName
-@export var image: Texture2D
 
 func _ready():
 	var sprite = $Sprite
+	var image = Game.images.get(type)
 	$"Sprite".texture = image
 	sprite.pixel_size = 1.0 / image.get_width()
 

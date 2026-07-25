@@ -15,4 +15,5 @@ func on_slot_success(item_type: StringName):
 
 	var img = Game.images.get(item_type)
 	sprite.texture = img
+	await Game.full_tick
 	Game.start_countdown.emit(img, 5, item_type)
