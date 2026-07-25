@@ -8,14 +8,13 @@
 [node name="Item" type="Area3D" unique_id=876519895]
 script = ExtResource("1_tnite")
 
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1874587627]
+shape = SubResource("BoxShape3D_iwtcp")
+
 [node name="Sprite" type="Sprite3D" parent="." unique_id=1636173107]
 pixel_size = 0.002
 billboard = 1
 texture = ExtResource("2_ttk8k")
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1518953323]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1874587627]
-shape = SubResource("BoxShape3D_iwtcp")
-
-[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

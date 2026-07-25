@@ -12,6 +12,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_8sq4i")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1882695232]
@@ -25,9 +26,11 @@ offset_left = -234.0
 offset_top = -67.0
 grow_horizontal = 0
 grow_vertical = 0
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="HBoxContainer" unique_id=1019713556]
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("2_640wx")
 expand_mode = 2
 
@@ -45,6 +48,7 @@ offset_left = 1152.0
 offset_top = 581.0
 offset_right = 1152.0
 offset_bottom = 648.0
+mouse_filter = 2
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=196298056]
 layout_mode = 1
@@ -53,10 +57,12 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="CenterContainer" unique_id=1657615795]
 custom_minimum_size = Vector2(10, 10)
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("4_640wx")
 expand_mode = 2
 stretch_mode = 4

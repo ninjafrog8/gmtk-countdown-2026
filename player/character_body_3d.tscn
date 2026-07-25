@@ -26,6 +26,11 @@ visible = false
 radius = 0.1
 height = 1.5319824
 
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1707734455]
+target_position = Vector3(0, 0, -10)
+collide_with_areas = true
+collide_with_bodies = false
+
 [node name="CoyoteTime" type="Timer" parent="." unique_id=1987929595]
 one_shot = true
 
