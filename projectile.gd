@@ -1,9 +1,9 @@
-extends Area3D
+extends CharacterBody3D
 class_name Projectile
 
 var target: Vector3
 var attacking = &"Player"
-var speed: float = 70.0
+var speed: float = 200
 var normal: Vector3
 var has_init := false
 
@@ -15,12 +15,8 @@ func init():
 	normal = normal.normalized()
 	has_init = true
 
-func _process(delta):
-	global_position += normal * delta * speed
-	look_at(target)
 
-
-func _on_body_entered(body: Node3D) -> void:
+func check_col(body):
 	if body is Projectile or not has_init:
 		return
 
@@ -35,5 +31,18 @@ func _on_body_entered(body: Node3D) -> void:
 			body.queue_free()
 		else:
 			return
-
 	queue_free()
+
+func _physics_process(delta: float) -> void:
+	velocity = normal * speed
+	look_at(target)
+	move_and_slide()
+
+	for i in range(get_slide_collision_count()):
+		var col: KinematicCollision3D = get_slide_collision(i)
+		for j in range(col.get_collision_count()):
+			var body = col.get_collider(j)
+			check_col(body)
+
+func _on_area_3d_body_entered(body: Node3D) -> void:
+	check_col(body)

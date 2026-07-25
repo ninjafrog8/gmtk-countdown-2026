@@ -10,6 +10,7 @@ signal start_countdown(image, time, type)
 
 signal countdown_timeout
 signal player_exists(player)
+signal full_tick
 
 var current_level = 2
 @onready var levels = ["res://main.tscn", "res://level1.tscn"]

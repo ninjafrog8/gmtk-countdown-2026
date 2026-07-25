@@ -9,6 +9,8 @@
 size = Vector3(2, 5, 2)
 
 [node name="Enemy" type="CharacterBody3D" unique_id=114636836]
+collision_layer = 6
+collision_mask = 7
 script = ExtResource("1_qi2p4")
 
 [node name="UAL2_Standard" parent="." unique_id=1869226751 instance=ExtResource("2_iifgy")]

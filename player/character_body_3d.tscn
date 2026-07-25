@@ -12,6 +12,8 @@ radius = 0.7
 height = 4.0
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=1611494537]
+collision_layer = 6
+collision_mask = 7
 script = ExtResource("1_5kvr3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1586745136]
@@ -41,6 +43,7 @@ one_shot = true
 one_shot = true
 
 [node name="Projectile" parent="." unique_id=302528377 instance=ExtResource("2_fdwhq")]
+collision_layer = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=987132202]
 mesh = SubResource("CapsuleMesh_ds2lj")
