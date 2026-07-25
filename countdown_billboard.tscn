@@ -18,6 +18,7 @@ viewport_path = NodePath("SubViewport")
 
 [sub_resource type="LabelSettings" id="LabelSettings_sgpot"]
 font_size = 96
+font_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
 
 [node name="CountdownSign" type="MeshInstance3D" unique_id=1377299588]
 mesh = SubResource("QuadMesh_vivmo")

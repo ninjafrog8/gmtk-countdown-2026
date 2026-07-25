@@ -85,7 +85,7 @@ func _physics_process(delta: float) -> void:
 	elif is_coyote_time_active("wall") and is_jump_buffer_active() and is_input_allowed():
 		coyote_time.stop()
 		jump_buffer.stop()
-		velocity = (wall_col_data + Vector3.UP * 0.5).normalized() * JUMP_SPEED 
+		velocity = (wall_col_data + Vector3.UP * 0.7).normalized() * JUMP_SPEED 
 		actually_jumping = true
 		disable_input.start(0.1)
 

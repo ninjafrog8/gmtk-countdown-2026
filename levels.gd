@@ -19,6 +19,8 @@ func _ready():
 func on_select_item(type):
 	item_selected = type
 
-func on_slot_interact():
+func on_slot_interact(current):
 	if item_selected != null:
 		Game.on_slot_success.emit(item_selected)
+
+		item_selected = current

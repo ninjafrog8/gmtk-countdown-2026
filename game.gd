@@ -3,7 +3,7 @@ extends Node
 signal change_level
 signal on_collect_item(type)
 signal do_effect(type)
-signal on_slot_interact
+signal on_slot_interact(slot_current)
 signal on_slot_success(type)
 
 @onready var timer: Timer = Timer.new()
