@@ -3,7 +3,7 @@ class_name Projectile
 
 var target: Vector3
 var attacking = &"Player"
-var speed: float = 200
+var speed: float = 100
 var normal: Vector3
 var has_init := false
 

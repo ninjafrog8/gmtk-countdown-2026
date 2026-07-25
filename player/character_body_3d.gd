@@ -20,9 +20,12 @@ var last_on_floor_or_wall = "wall"
 @onready var proj: Projectile = $Projectile
 
 var actually_jumping = false
+@onready var blue = preload("res://blue.tres")
 
 func _ready():
 	proj.attacking = &"Enemy"
+	var s : MeshInstance3D = proj.get_node("Area3D/MeshInstance3D")
+	s.material_override = blue
 	var r: CapsuleShape3D = proj.get_node("CollisionShape3D").shape
 	r.radius = 0.3
 	velocity.y = -GRAVITY
@@ -45,7 +48,7 @@ func _process(delta):
 	if Input.is_action_just_pressed("interact"):
 		var ray: RayCast3D = $Camera3D/RayCast3D
 		if ray.get_collider() is Item:
-			ray.get_collider().interact()
+			ray.get_collider().interacted()
 		
 
 
@@ -136,12 +139,20 @@ func on_collect_item(type: StringName):
 			velocity.z *= 2.5
 			
 		&"shoot":
-			var new = proj.duplicate()
-			new.attacking = &"Enemy"
-			new.visible = true
-			proj.speed = 140
 
-			new.target = $Camera3D.global_position + $Camera3D.global_transform.basis.z * -100
-			get_tree().root.add_child(new)
-			new.global_position = $Camera3D.global_position
-			new.init()
+			var shoot = func():
+				var new = proj.duplicate()
+				new.attacking = &"Enemy"
+				new.visible = true
+				proj.speed = 100
+
+				new.target = $Camera3D.global_position + $Camera3D.global_transform.basis.z * -100
+				get_tree().root.add_child(new)
+				new.global_position = $Camera3D.global_position
+				new.init()
+
+			shoot.call()
+			await get_tree().create_timer(0.1).timeout
+			shoot.call()
+			await get_tree().create_timer(0.1).timeout
+			shoot.call()

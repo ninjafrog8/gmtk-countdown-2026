@@ -23,11 +23,14 @@ func shoot_projectile():
 
 func _ready():
 
-	anim.play(&"OverhandThrow")
-	Game.player_exists.connect(set_player)
 
-	await get_tree().create_timer(0.2).timeout
-	timer.start(1.3333)
+	Game.player_exists.connect(set_player)
+	# proj.visible = true
+	await get_tree().create_timer(1.0 - (0.35 * 3.0/4.0)).timeout
+	anim.play(&"OverhandThrow", -1, 4.0 / 3.0)
+
+	await get_tree().create_timer(0.35 * 3.0/4.0).timeout
+	timer.start(1.0)
 	timer.timeout.connect(shoot_projectile)
 
 func _process(delta: float) -> void:

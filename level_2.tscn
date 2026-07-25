@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://dky5rclvlv70r" path="res://levels.gd" id="11_cuxq2"]
 [ext_resource type="PackedScene" uid="uid://ds2ltnhofrvgi" path="res://assets/level2.blend" id="11_eoq84"]
 [ext_resource type="PackedScene" uid="uid://buibje6yvpskb" path="res://enemy.tscn" id="12_yl73a"]
+[ext_resource type="PackedScene" uid="uid://bi4mgh2qkna3t" path="res://slot.tscn" id="14_s77qv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eqrsh"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -27,32 +28,32 @@ background_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
 sky = SubResource("Sky_h2yge")
 glow_enabled = true
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_xbcdb"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_s77qv"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s77qv"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5hnhx"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_xbcdb")
+albedo_texture = SubResource("ViewportTexture_s77qv")
 
-[sub_resource type="QuadMesh" id="QuadMesh_5hnhx"]
+[sub_resource type="QuadMesh" id="QuadMesh_78pok"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_s77qv")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_78pok"]
-viewport_path = NodePath("SubViewport")
+material = SubResource("StandardMaterial3D_5hnhx")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_lvfll"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jcnlr"]
-resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_lvfll")
+[sub_resource type="ViewportTexture" id="ViewportTexture_jcnlr"]
+viewport_path = NodePath("SubViewport")
 
-[sub_resource type="QuadMesh" id="QuadMesh_5kfcu"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5kfcu"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_jcnlr")
+albedo_texture = SubResource("ViewportTexture_jcnlr")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_i558w"]
+[sub_resource type="QuadMesh" id="QuadMesh_i558w"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_5kfcu")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_cuxq2"]
 viewport_path = NodePath("SubViewport")
 
 [node name="Level2" type="Node3D" unique_id=1391049898]
@@ -71,6 +72,8 @@ transform = Transform3D(1, 0, 0, 0, 0.60149616, 0.79887575, 0, -0.79887575, 0.60
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.38652, 7.199547, 0)
 
 [node name="Killzone" parent="." unique_id=2062853578 instance=ExtResource("3_xbcdb")]
+collision_layer = 7
+collision_mask = 7
 
 [node name="Item" parent="." unique_id=876519895 instance=ExtResource("4_s77qv")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 4, 0)
@@ -82,14 +85,14 @@ transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, -110, 5.2, 0)
 [node name="MeshInstance3D2" parent="." unique_id=1625303882 instance=ExtResource("7_lvfll")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 13.887749, -13.77663)
 visible = false
-mesh = SubResource("QuadMesh_5hnhx")
-texture = SubResource("ViewportTexture_78pok")
+mesh = SubResource("QuadMesh_78pok")
+texture = SubResource("ViewportTexture_lvfll")
 
 [node name="MeshInstance3D" parent="." unique_id=1377299588 instance=ExtResource("8_jcnlr")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 3.8877487, -13.77663)
 visible = false
-mesh = SubResource("QuadMesh_5kfcu")
-texture = SubResource("ViewportTexture_i558w")
+mesh = SubResource("QuadMesh_i558w")
+texture = SubResource("ViewportTexture_cuxq2")
 
 [node name="Control" parent="." unique_id=1289878667 instance=ExtResource("10_i558w")]
 
@@ -102,7 +105,10 @@ script = ExtResource("11_cuxq2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -90)
 
 [node name="Enemy2" parent="." unique_id=35977281 instance=ExtResource("12_yl73a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.144898, 1, -90)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10)
 
 [node name="Enemy3" parent="." unique_id=1926681614 instance=ExtResource("12_yl73a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.523322, 1, -90)
+
+[node name="Cube" parent="." unique_id=1340620091 instance=ExtResource("14_s77qv")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 4.3675804, -24.91748)
