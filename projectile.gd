@@ -30,8 +30,10 @@ func _on_body_entered(body: Node3D) -> void:
 		else:
 			return
 
-	elif body is Enemy and attacking == &"Enemy":
+	elif body is Enemy:
+		if attacking == &"Enemy":
 			body.queue_free()
-
+		else:
+			return
 
 	queue_free()

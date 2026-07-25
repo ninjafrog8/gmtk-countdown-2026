@@ -133,6 +133,7 @@ func on_collect_item(type: StringName):
 			var new = proj.duplicate()
 			new.attacking = &"Enemy"
 			new.visible = true
+			proj.speed = 140
 
 			new.target = $Camera3D.global_position + $Camera3D.global_transform.basis.z * -100
 			get_tree().root.add_child(new)
