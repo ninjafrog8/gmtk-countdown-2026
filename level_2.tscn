@@ -106,10 +106,10 @@ script = ExtResource("11_cuxq2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -90)
 
 [node name="Enemy2" parent="." unique_id=35977281 instance=ExtResource("12_yl73a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -100)
 
 [node name="Enemy3" parent="." unique_id=1926681614 instance=ExtResource("12_yl73a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.523322, 1, -90)
 
 [node name="Cube" parent="." unique_id=1340620091 instance=ExtResource("14_s77qv")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 4.3675804, -24.91748)
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 3, -25)

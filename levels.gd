@@ -12,7 +12,8 @@ func _ready():
 		1:
 			Game.countdown.call_deferred(&"jump", 5)
 		2:
-			Game.countdown.call_deferred(&"shoot", 10)
+			pass
+			# Game.countdown.call_deferred(&"shoot", 10)
 
 	
 func on_select_item(type):

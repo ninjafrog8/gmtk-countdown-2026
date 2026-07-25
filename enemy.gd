@@ -6,12 +6,18 @@ var player = null
 @onready var anim : AnimationPlayer = $"UAL2_Standard/AnimationPlayer"
 @onready var skel : Node3D = $UAL2_Standard
 @onready var timer: Timer = $Timer
+
+@onready var timer2: Timer = $Timer.duplicate()
 @onready var proj: Projectile = $Projectile
 
 var player_dir: float
 
 func set_player(player_: Player):
 	player = player_
+
+func flip():
+
+	skel.scale.x = -skel.scale.x
 
 func shoot_projectile():
 	var new = proj.duplicate()
@@ -22,11 +28,13 @@ func shoot_projectile():
 	new.init()
 
 func _ready():
-
+	add_child(timer2)
 
 	Game.player_exists.connect(set_player)
 	# proj.visible = true
 	await get_tree().create_timer(1.0 - (0.35 * 3.0/4.0)).timeout
+	timer2.start()
+	timer2.timeout.connect(flip)
 	anim.play(&"OverhandThrow", -1, 4.0 / 3.0)
 
 	await get_tree().create_timer(0.35 * 3.0/4.0).timeout
