@@ -4,7 +4,6 @@ var item_selected = null
 
 @onready var timer: Timer = Timer.new()
 
-
 var type = null
 
 func countdown(type_, seconds):
@@ -47,9 +46,11 @@ func _ready():
 
 	match Game.current_level:
 		0:
-			Game.countdown.call_deferred(&"death", 20)
+			pass
+			# Game.countdown.call_deferred(&"death", 20)
 		1:
-			Game.countdown.call_deferred(&"jump", 5)
+			pass
+			# Game.countdown.call_deferred(&"jump", 5)
 		2:
 			pass
 			# Game.countdown.call_deferred(&"shoot", 10)
@@ -57,9 +58,11 @@ func _ready():
 	
 func on_select_item(type_):
 	item_selected = type_
+	Game.set_item_inventory.emit(item_selected)
 
 func on_slot_interact(current):
 	if item_selected != null:
 		Game.on_slot_success.emit(item_selected)
 
 		item_selected = current
+		Game.set_item_inventory.emit(item_selected)

@@ -8,6 +8,8 @@ class_name HUD
 
 @onready var texture: TextureRect = $HBoxContainer/TextureRect
 
+@onready var inventory: TextureRect = $Inventory
+
 func _ready():
 	group.scale.y = 0
 	Game.start_countdown.connect(func(img, time, ___):
@@ -16,6 +18,20 @@ func _ready():
 		timer.start(time)
 	)
 	Game.full_tick.connect(squish)
+	Game.set_item_inventory.connect(func(type):
+		if type == null:
+			if inventory.texture != null:
+				await Util.hide(inventory)
+				inventory.texture = null
+		else:
+			if inventory.texture == null:
+				Util.hide(inventory, true)
+			else:
+				Util.squish(inventory)
+
+			inventory.texture = Game.images.get(type)
+			
+	)
 
 func _process(delta):
 

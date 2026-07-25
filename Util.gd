@@ -14,6 +14,7 @@ static func hide(group, unhide: bool = false):
 
 	group.pivot_offset = group.size / 2.
 	tween.tween_property(group, "scale", Vector2(1.0, 1.0 if unhide else 0.0), 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await tween.finished
 
 static func display_num(time):
 	return str(ceil(time)).pad_decimals(0)

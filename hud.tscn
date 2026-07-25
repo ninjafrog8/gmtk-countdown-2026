@@ -67,3 +67,14 @@ mouse_filter = 2
 texture = ExtResource("4_640wx")
 expand_mode = 2
 stretch_mode = 4
+
+[node name="Inventory" type="TextureRect" parent="." unique_id=1552386019]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+scale = Vector2(1, 1e-05)
+mouse_filter = 2
+expand_mode = 2
