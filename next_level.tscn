@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://15gl08c52pbl"]
 
 [ext_resource type="Script" uid="uid://b2qnw5b4sgphu" path="res://next_level.gd" id="1_1m5ts"]
-[ext_resource type="Material" uid="uid://dukl5fxq5dw80" path="res://accent_colour.tres" id="2_bn2et"]
+[ext_resource type="Material" uid="uid://coqf1041akesc" path="res://blue.tres" id="2_bn2et"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_ds2lj"]
 material = ExtResource("2_bn2et")
@@ -21,6 +21,8 @@ mesh = SubResource("BoxMesh_ds2lj")
 shape = SubResource("BoxShape3D_ds2lj")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=342266263]
+collision_layer = 7
+collision_mask = 7
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1464071653]
 transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, 0, 0, 0)

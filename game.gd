@@ -11,6 +11,7 @@ signal start_countdown(image, time: float, type: StringName)
 signal countdown_timeout
 signal player_exists(player)
 signal full_tick
+signal set_item_inventory(type)
 
 var current_level = 2
 @onready var levels = ["res://main.tscn", "res://level1.tscn"]
@@ -18,10 +19,10 @@ var current_level = 2
 var player_ref = null
 
 var images = {
-	&"speed": preload("res://assets/speed.png"),
-	&"death": preload("res://assets/death.svg"),
-	&"jump": preload("res://assets/jump.png"),
-	&"shoot": preload("res://assets/icon.svg")
+	&"speed": preload("res://assets/chevrons-right.svg"),
+	&"death": preload("res://assets/skull.svg"),
+	&"jump": preload("res://assets/arrow-big-up-dash.svg"),
+	&"shoot": preload("res://assets/bow-arrow.svg")
 }
 
 func _ready():

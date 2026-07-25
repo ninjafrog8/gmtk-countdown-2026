@@ -75,11 +75,11 @@ collision_layer = 7
 collision_mask = 7
 
 [node name="Item" parent="." unique_id=876519895 instance=ExtResource("4_s77qv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -40)
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, -40)
 type = &"shoot"
 
 [node name="NextLevel" parent="." unique_id=1295327898 instance=ExtResource("6_78pok")]
-transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, -5, 0, -120)
+transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, -5, 2, -120)
 
 [node name="MeshInstance3D2" parent="." unique_id=1625303882 instance=ExtResource("7_lvfll")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 13.887749, -13.77663)
