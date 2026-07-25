@@ -15,9 +15,22 @@ signal full_tick
 var current_level = 2
 @onready var levels = ["res://main.tscn", "res://level1.tscn"]
 
+var player_ref = null
+
 var images = {
 	&"speed": preload("res://assets/speed.png"),
 	&"death": preload("res://assets/death.svg"),
 	&"jump": preload("res://assets/jump.png"),
 	&"shoot": preload("res://assets/icon.svg")
 }
+
+func _ready():
+	player_exists.connect(func(player): player_ref = player)
+
+func freeze_frame(duration: float) -> void:
+	Engine.time_scale = 0.1
+
+	var timer = get_tree().create_timer(duration)
+
+	await timer.timeout
+	Engine.time_scale = 1.0

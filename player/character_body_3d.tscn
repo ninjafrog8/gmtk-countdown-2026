@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bi0sdevhqf6qn" path="res://player/character_body_3d.gd" id="1_5kvr3"]
 [ext_resource type="PackedScene" uid="uid://0rymex6udr47" path="res://projectile.tscn" id="2_fdwhq"]
+[ext_resource type="Script" uid="uid://ry7npu8exgds" path="res://player/camera_3d.gd" id="2_sxg0d"]
 [ext_resource type="AudioStream" uid="uid://ce0mjfwpq06va" path="res://assets/audio/footstep_concrete_000.ogg" id="3_lgs2a"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwtcp"]
@@ -22,6 +23,7 @@ shape = SubResource("CapsuleShape3D_iwtcp")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=234166568]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("2_sxg0d")
 
 [node name="CSGCylinder3D" type="CSGCylinder3D" parent="Camera3D" unique_id=411742028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9010658, -0.23400879, -1.1926613)

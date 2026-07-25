@@ -16,6 +16,7 @@ var last_on_floor_or_wall = "wall"
 @onready var coyote_time: Timer = $CoyoteTime
 @onready var jump_buffer: Timer = $JumpBuffer
 @onready var disable_input: Timer = $DisableInput
+@onready var cam: ShakyCam = $Camera3D
 
 @onready var proj: Projectile = $Projectile
 
@@ -141,7 +142,6 @@ func _input(event: InputEvent) -> void:
 		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-
 func on_do_effect(type: StringName):
 	match type:
 		&"speed":
@@ -163,6 +163,7 @@ func on_do_effect(type: StringName):
 		&"shoot":
 
 			var shoot = func():
+				cam.camera_shake()
 				var new = proj.duplicate()
 				new.attacking = &"Enemy"
 				new.visible = true

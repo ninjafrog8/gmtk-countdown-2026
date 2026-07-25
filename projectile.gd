@@ -28,6 +28,8 @@ func check_col(body):
 
 	elif body is Enemy:
 		if attacking == &"Enemy":
+			Game.freeze_frame(0.02)
+
 			body.queue_free()
 		else:
 			return
