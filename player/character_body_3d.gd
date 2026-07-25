@@ -31,7 +31,7 @@ func _ready():
 	velocity.y = -GRAVITY
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-	Game.on_collect_item.connect(on_collect_item)
+	Game.do_effect.connect(on_do_effect)
 
 func is_jump_buffer_active():
 	return not jump_buffer.is_stopped()
@@ -47,9 +47,8 @@ func _process(delta):
 
 	if Input.is_action_just_pressed("interact"):
 		var ray: RayCast3D = $Camera3D/RayCast3D
-		if ray.get_collider() is Item:
-			ray.get_collider().interacted()
-		
+		if ray.get_collider() is Interactable:
+			ray.get_collider().on_interact()
 
 
 func _physics_process(delta: float) -> void:
@@ -120,7 +119,7 @@ func _input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
-func on_collect_item(type: StringName):
+func on_do_effect(type: StringName):
 	match type:
 		&"speed":
 			print("recieved speed")

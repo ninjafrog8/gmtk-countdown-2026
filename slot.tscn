@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://bi4mgh2qkna3t"]
 
 [ext_resource type="PackedScene" uid="uid://btbl5xth7ckpg" path="res://cube.tscn" id="1_c24ra"]
+[ext_resource type="Script" uid="uid://ckhqyncut15pf" path="res://slot.gd" id="2_khion"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iwtcp"]
 
 [node name="Cube" unique_id=1340620091 instance=ExtResource("1_c24ra")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="." index="2" unique_id=170570701]
+script = ExtResource("2_khion")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=690621710]
+shape = SubResource("BoxShape3D_iwtcp")
