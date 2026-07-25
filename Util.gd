@@ -18,3 +18,12 @@ static func hide(group, unhide: bool = false):
 static func display_num(time):
 	return str(ceil(time)).pad_decimals(0)
 
+static func make_timer(node: Node, time_sec: float, oneshot : bool = false):
+	var timer := Timer.new()
+	timer.one_shot = oneshot
+	timer.wait_time = time_sec
+	node.add_child(timer)
+	
+	timer.timeout.connect(func(): timer.queue_free())
+	timer.start()
+	return timer

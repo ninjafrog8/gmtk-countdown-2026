@@ -3,7 +3,7 @@ extends WorldEnvironment
 @onready var timer: Timer = $Timer
 var count = 0
 
-@onready var current_colour = environment.background_color
+var current_colour := Color.from_string("#CDD7D6", Color.AQUA)
 
 func second():
 	var tween = create_tween()

@@ -32,12 +32,12 @@ func _ready():
 
 	Game.player_exists.connect(set_player)
 	# proj.visible = true
-	await get_tree().create_timer(1.0 - (0.35 * 3.0/4.0)).timeout
+	await Util.make_timer(self, 1.0 - (0.35 * 3.0/4.0)).timeout
 	timer2.start()
 	timer2.timeout.connect(flip)
 	anim.play(&"OverhandThrow", -1, 4.0 / 3.0)
 
-	await get_tree().create_timer(0.35 * 3.0/4.0).timeout
+	await Util.make_timer(self, 0.35 * 3.0/4.0).timeout
 	timer.start(1.0)
 	timer.timeout.connect(shoot_projectile)
 

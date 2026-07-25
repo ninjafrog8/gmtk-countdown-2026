@@ -125,7 +125,7 @@ func on_do_effect(type: StringName):
 			print("recieved speed")
 			var old_speed = max_speed
 			max_speed = MAX_SPEED * 2
-			await get_tree().create_timer(2).timeout
+			await Util.make_timer(self, 2).timeout
 			max_speed = old_speed
 		&"death":
 			get_tree().reload_current_scene.call_deferred()
@@ -151,7 +151,7 @@ func on_do_effect(type: StringName):
 				new.init()
 
 			shoot.call()
-			await get_tree().create_timer(0.1).timeout
+			await Util.make_timer(self, 0.1).timeout
 			shoot.call()
-			await get_tree().create_timer(0.1).timeout
+			await Util.make_timer(self, 0.1).timeout
 			shoot.call()
