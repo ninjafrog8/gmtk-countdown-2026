@@ -12,8 +12,15 @@ static func squish(group):
 static func hide(group, unhide: bool = false):
 	var tween = group.create_tween()
 
-	group.pivot_offset = group.size / 2.
+	group.pivot_offset = group.size / 2.0
 	tween.tween_property(group, "scale", Vector2(1.0, 1.0 if unhide else 0.0), 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await tween.finished
+
+
+static func hide3d(group: Node3D, unhide: bool = false):
+	var tween = group.create_tween()
+
+	tween.tween_property(group, "scale", Vector3(1.0, 1.0 if unhide else 0.0, 1.0), 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await tween.finished
 
 static func display_num(time):

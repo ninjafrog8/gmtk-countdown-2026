@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bp61qcae6lomx"]
+
+[ext_resource type="Material" uid="uid://biomd8xovjdvf" path="res://new_particle_process_material.tres" id="1_k0c25"]
+[ext_resource type="Material" uid="uid://dukl5fxq5dw80" path="res://accent_colour.tres" id="2_1ejvo"]
+[ext_resource type="Script" uid="uid://cwh85aqkil7dt" path="res://burst.gd" id="3_1ejvo"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_iwtcp"]
+material = ExtResource("2_1ejvo")
+radius = 0.4
+height = 0.8
+
+[node name="Burst" type="GPUParticles3D" unique_id=525990592]
+emitting = false
+amount = 20
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("1_k0c25")
+draw_pass_1 = SubResource("SphereMesh_iwtcp")
+script = ExtResource("3_1ejvo")

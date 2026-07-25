@@ -33,6 +33,17 @@ func check_col(body):
 			body.queue_free()
 		else:
 			return
+
+	# $Area3D.monitoring = false
+	# $Area3D.monitorable = false
+	#
+	# set_physics_process(false)
+	#
+	# await Util.hide3d(self)
+
+	var particles = load("res://gpu_particles_3d.tscn").instantiate()
+	particles.global_position = global_position
+	get_tree().root.add_child(particles)
 	queue_free()
 
 func _physics_process(delta: float) -> void:

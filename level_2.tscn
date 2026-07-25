@@ -71,8 +71,6 @@ transform = Transform3D(1, 0, 0, 0, 0.60149616, 0.79887575, 0, -0.79887575, 0.60
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.38652, 7.199547, 0)
 
 [node name="Killzone" parent="." unique_id=2062853578 instance=ExtResource("3_xbcdb")]
-collision_layer = 7
-collision_mask = 7
 
 [node name="Item" parent="." unique_id=876519895 instance=ExtResource("4_s77qv")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, -40)
