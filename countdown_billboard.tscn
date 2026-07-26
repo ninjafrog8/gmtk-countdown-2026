@@ -17,20 +17,19 @@ material = SubResource("StandardMaterial3D_2cqfq")
 [sub_resource type="ViewportTexture" id="ViewportTexture_ycdy4"]
 viewport_path = NodePath("SubViewport")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iwtcp"]
+bg_color = Color(0.46666667, 0.49019608, 0.654902, 1)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
 [node name="CountdownSign" type="MeshInstance3D" unique_id=1377299588]
 mesh = SubResource("QuadMesh_vivmo")
 script = ExtResource("1_g0n7v")
 texture = SubResource("ViewportTexture_ycdy4")
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1657764243]
-
-[node name="ColorRect" type="ColorRect" parent="SubViewport" unique_id=401514095]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.46666667, 0.49019608, 0.654902, 1)
 
 [node name="Control" type="Control" parent="SubViewport" unique_id=960479782]
 layout_mode = 3
@@ -40,21 +39,41 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="SubViewport/Control" unique_id=25269077]
+[node name="ColorRect" type="ColorRect" parent="SubViewport/Control" unique_id=401514095]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0627451, 0.14509805, 0.25882354, 1)
+
+[node name="Panel" type="Panel" parent="SubViewport/Control" unique_id=849235226]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_iwtcp")
+
+[node name="Label" type="Label" parent="SubViewport/Control/Panel" unique_id=25269077]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -7.5
-offset_top = -11.5
-offset_right = 7.5
-offset_bottom = 11.5
+offset_left = -137.5
+offset_top = -66.0
+offset_right = 137.5
+offset_bottom = 66.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "hellos"
+text = "1"
 label_settings = ExtResource("2_tcbgj")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Timer" type="Timer" parent="." unique_id=1818712174]
 one_shot = true
