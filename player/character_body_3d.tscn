@@ -56,3 +56,6 @@ stream = ExtResource("3_lgs2a")
 [node name="AudioTimer" type="Timer" parent="." unique_id=1016686453]
 wait_time = 4.0
 one_shot = true
+
+[node name="Audio2" type="AudioStreamPlayer3D" parent="." unique_id=182519998]
+stream = ExtResource("3_lgs2a")

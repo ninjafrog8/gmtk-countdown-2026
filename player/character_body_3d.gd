@@ -24,6 +24,8 @@ var actually_jumping = false
 @onready var blue = preload("res://blue.tres")
 @onready var audio: AudioStreamPlayer3D = $Audio
 
+@onready var audio2: AudioStreamPlayer3D = $Audio2
+
 @onready var audio_timer: Timer = $AudioTimer
 
 var footstep_sounds = []
@@ -203,7 +205,7 @@ func on_do_effect(type: StringName):
 		&"shoot":
 
 			audio.volume_db = 0
-			Util.play_sound(audio, load("res://assets/audio/laser2.ogg"))
+			Util.play_sound(audio2, load("res://assets/audio/laser2.ogg"))
 			shoot.call()
 			await Util.make_timer(self, 0.1).timeout
 			shoot.call()
