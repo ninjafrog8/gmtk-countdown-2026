@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://btbl5xth7ckpg" path="res://cube.tscn" id="1_c24ra"]
 [ext_resource type="Material" uid="uid://dgtslke5x46uu" path="res://surface_color.tres" id="2_8ag6o"]
 [ext_resource type="Script" uid="uid://ckhqyncut15pf" path="res://slot.gd" id="2_khion"]
+[ext_resource type="Script" uid="uid://b07vai5sc3waa" path="res://slot_interface.gd" id="2_uw6ar"]
 [ext_resource type="PackedScene" uid="uid://3xlece8xmyr5" path="res://countdown_billboard.tscn" id="3_hiqfk"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_uw6ar"]
@@ -26,6 +27,7 @@ viewport_path = NodePath("SubViewport")
 
 [node name="Slot" unique_id=1340620091 instance=ExtResource("1_c24ra")]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 2, 0)
+script = ExtResource("2_uw6ar")
 
 [node name="MeshInstance3D" parent="." index="1" unique_id=1283180617]
 mesh = SubResource("BoxMesh_uw6ar")

@@ -3,11 +3,9 @@ extends Node
 var item_selected = null
 
 @onready var timer: Timer = Timer.new()
+@onready var tick_timer: Timer = Timer.new()
 
 var type = null
-
-func countdown(type_, seconds):
-	Game.start_countdown.emit(Game.images[type_], seconds, type_)
 
 func _ready():
 	# current_level = levels.find(get_tree().current_scene)
@@ -15,13 +13,19 @@ func _ready():
 	timer.one_shot = true
 	timer.autostart = false
 
+	tick_timer.one_shot = false
+
 	timer.timeout.connect(func():
 		Game.countdown_timeout.emit()
 		Game.do_effect.emit(type)
 
 		print("timeout")
 	)
+	tick_timer.timeout.connect(func():
+		Game.full_tick.emit()
+	)
 	Game.start_countdown.connect(func(_image, time, _type):
+		tick_timer.start(1.0)
 		type = _type
 		print("timer set for", time)
 		timer.start(time)
@@ -40,20 +44,10 @@ func _ready():
 	)
 
 	add_child(timer)
+	add_child(tick_timer)
 
 	Game.on_collect_item.connect(on_select_item)
 	Game.on_slot_interact.connect(on_slot_interact)
-
-	match Game.current_level:
-		0:
-			pass
-			# Game.countdown.call_deferred(&"death", 20)
-		1:
-			pass
-			# Game.countdown.call_deferred(&"jump", 5)
-		2:
-			pass
-			# Game.countdown.call_deferred(&"shoot", 10)
 
 	
 func on_select_item(type_):
