@@ -35,49 +35,53 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2
 [node name="Killzone" parent="." unique_id=2062853578 instance=ExtResource("5_lquwl")]
 
 [node name="NextLevel" parent="." unique_id=1295327898 instance=ExtResource("7_272bh")]
-transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, 25, -5, 75)
+transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, 25, -5, 79.64794)
 
 [node name="WASD_to_move" type="Label3D" parent="." unique_id=984847866]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -35)
 billboard = 1
 text = "WASD to MOVE
 "
+font_size = 48
 
 [node name="JUMP" type="Label3D" parent="." unique_id=248328232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, -20)
 billboard = 1
 text = "SPACE to JUMP"
+font_size = 48
 
 [node name="SHIFT_TO_RUN" type="Label3D" parent="." unique_id=762664028]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0.65)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0.65)
 billboard = 1
 text = "SHIFT to RUN"
+font_size = 48
 
 [node name="Cube2" parent="." unique_id=1654205788 instance=ExtResource("9_kek77")]
 transform = Transform3D(2, 0, 0, 0, 20, 0, 0, 0, 40, -10, 3.3465195, 55.081543)
 
 [node name="Cube3" parent="." unique_id=1584490245 instance=ExtResource("9_kek77")]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 30, 0, 0, 25)
+transform = Transform3D(20, 0, 0, 0, 2, 0, 0, 0, 30, 0, 0, 25)
 
 [node name="Cube4" parent="." unique_id=747702930 instance=ExtResource("9_kek77")]
-transform = Transform3D(30, 0, 0, 0, 3, 0, 0, 0, 3, 0, 1, -12)
+transform = Transform3D(30, 0, 0, 0, 4, 0, 0, 0, 2, 0, 3, -12)
 
 [node name="Cube5" parent="." unique_id=1597408310 instance=ExtResource("9_kek77")]
-transform = Transform3D(7, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, -37.000114)
+transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 20, 0, 0, -37.000114)
 
 [node name="SHIFT_TO_RUN2" type="Label3D" parent="." unique_id=267426266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 40)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 40)
 billboard = 1
-text = "- RUN ON THE WALL TO SLIDE
-SPACE to WALL-JUMP"
+text = "- RUN into the WALL to SLIDE
+SPACE on WALL to WALLJUMP"
+font_size = 48
 
 [node name="HUD" parent="." unique_id=1289878667 instance=ExtResource("6_7mycd")]
 
 [node name="Cube" parent="." unique_id=1340620091 instance=ExtResource("9_kek77")]
-transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 10, 10, -6, 75)
+transform = Transform3D(20, 0, 0, 0, 2, 0, 0, 0, 10, 10, -7, 79.648)
 
 [node name="Cube6" parent="." unique_id=1128542127 instance=ExtResource("9_kek77")]
-transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, 0, -12)
+transform = Transform3D(30, 0, 0, 0, 2, 0, 0, 0, 30, 0, 0, -12)
 
 [node name="Levels" type="Node" parent="." unique_id=1425469326]
 script = ExtResource("7_5vw27")
