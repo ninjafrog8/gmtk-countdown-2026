@@ -11,19 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://b453y0o0ifbnc" path="res://hud.tscn" id="10_mx85b"]
 [ext_resource type="PackedScene" uid="uid://bi4mgh2qkna3t" path="res://slot.tscn" id="11_hx44q"]
 [ext_resource type="Script" uid="uid://dky5rclvlv70r" path="res://levels.gd" id="11_mx85b"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eqrsh"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_h2yge"]
-sky_material = SubResource("ProceduralSkyMaterial_eqrsh")
-
-[sub_resource type="Environment" id="Environment_3l65w"]
-background_mode = 1
-background_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
-sky = SubResource("Sky_h2yge")
-glow_enabled = true
+[ext_resource type="PackedScene" uid="uid://cg40y0jhyi5jk" path="res://world_environment.tscn" id="12_hx44q"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_mx85b"]
 viewport_path = NodePath("SubViewport")
@@ -55,9 +43,6 @@ viewport_path = NodePath("SubViewport")
 
 [node name="Level1" type="Node3D" unique_id=1391049898]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1979584199]
-environment = SubResource("Environment_3l65w")
-
 [node name="DirectionalLight3D" parent="." unique_id=2060148455 instance=ExtResource("1_i2041")]
 transform = Transform3D(1, 0, 0, 0, 0.60149616, 0.79887575, 0, -0.79887575, 0.60149616, 5.1100655, 7.37998, -26.492332)
 
@@ -65,7 +50,7 @@ transform = Transform3D(1, 0, 0, 0, 0.60149616, 0.79887575, 0, -0.79887575, 0.60
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.38652, 9.199547, 0)
 
 [node name="NextLevel" parent="." unique_id=1295327898 instance=ExtResource("6_hx44q")]
-transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, -110, 5.2, 0)
+transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, -77.94248, 6.5081596, 0)
 
 [node name="MeshInstance3D2" parent="." unique_id=1625303882 instance=ExtResource("8_usj0q")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 13.887749, -13.77663)
@@ -95,3 +80,5 @@ type = &"jump"
 transform = Transform3D(-1.7484555e-07, 0, -4, 0, 4, 0, 4, 0, -1.7484555e-07, 33.47366, 8, 0)
 
 [node name="Killzone" parent="." unique_id=2062853578 instance=ExtResource("3_usj0q")]
+
+[node name="WorldEnvironment" parent="." unique_id=1214803432 instance=ExtResource("12_hx44q")]

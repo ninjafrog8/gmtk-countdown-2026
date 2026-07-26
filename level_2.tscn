@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cljxewihdsued"]
 
 [ext_resource type="PackedScene" uid="uid://det8iljip24bl" path="res://light.tscn" id="1_eoq84"]
-[ext_resource type="Script" uid="uid://csxoukif0wg0c" path="res://world_environment.gd" id="1_xbcdb"]
+[ext_resource type="PackedScene" uid="uid://cg40y0jhyi5jk" path="res://world_environment.tscn" id="1_xbcdb"]
 [ext_resource type="PackedScene" uid="uid://dkpqtaf7tl2v1" path="res://player/character_body_3d.tscn" id="2_yl73a"]
 [ext_resource type="PackedScene" uid="uid://b4siw6y40eh3r" path="res://killzone.tscn" id="3_xbcdb"]
 [ext_resource type="PackedScene" uid="uid://b0wsksinmly8d" path="res://item.tscn" id="4_s77qv"]
@@ -13,19 +13,6 @@
 [ext_resource type="PackedScene" uid="uid://ds2ltnhofrvgi" path="res://assets/level2.blend" id="11_eoq84"]
 [ext_resource type="PackedScene" uid="uid://buibje6yvpskb" path="res://enemy.tscn" id="12_yl73a"]
 [ext_resource type="PackedScene" uid="uid://bi4mgh2qkna3t" path="res://slot.tscn" id="14_s77qv"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eqrsh"]
-sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
-
-[sub_resource type="Sky" id="Sky_xbcdb"]
-sky_material = SubResource("ProceduralSkyMaterial_eqrsh")
-
-[sub_resource type="Environment" id="Environment_3l65w"]
-background_mode = 1
-background_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
-sky = SubResource("Sky_xbcdb")
-glow_enabled = true
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_xbcdb"]
 viewport_path = NodePath("SubViewport")
@@ -57,12 +44,7 @@ viewport_path = NodePath("SubViewport")
 
 [node name="Level2" type="Node3D" unique_id=1391049898]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1979584199]
-environment = SubResource("Environment_3l65w")
-script = ExtResource("1_xbcdb")
-
-[node name="Timer" type="Timer" parent="WorldEnvironment" unique_id=1586433617]
-wait_time = 0.5
+[node name="WorldEnvironment" parent="." unique_id=1214803432 instance=ExtResource("1_xbcdb")]
 
 [node name="DirectionalLight3D" parent="." unique_id=2060148455 instance=ExtResource("1_eoq84")]
 transform = Transform3D(1, 0, 0, 0, 0.60149616, 0.79887575, 0, -0.79887575, 0.60149616, 5.1100655, 7.37998, -26.492332)
@@ -103,12 +85,3 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -105)
 
 [node name="Slot" parent="." unique_id=1340620091 instance=ExtResource("14_s77qv")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 2.5, -25)
-
-[node name="Slot2" parent="." unique_id=1510005720 instance=ExtResource("14_s77qv")]
-transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 5.4767666, 2.5, -25)
-slot_position = 1
-time = 10
-
-[node name="Item2" parent="." unique_id=44083889 instance=ExtResource("4_s77qv")]
-transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 4, -40)
-type = &"shoot"

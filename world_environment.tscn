@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cg40y0jhyi5jk"]
+
+[ext_resource type="Script" uid="uid://csxoukif0wg0c" path="res://world_environment.gd" id="1_x16oa"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eqrsh"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_xbcdb"]
+sky_material = SubResource("ProceduralSkyMaterial_eqrsh")
+
+[sub_resource type="Environment" id="Environment_3l65w"]
+background_mode = 1
+background_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
+sky = SubResource("Sky_xbcdb")
+glow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" unique_id=1214803432]
+environment = SubResource("Environment_3l65w")
+script = ExtResource("1_x16oa")
+
+[node name="Timer" type="Timer" parent="." unique_id=1652388092]
+wait_time = 0.5
