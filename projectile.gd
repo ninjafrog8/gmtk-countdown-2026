@@ -7,6 +7,9 @@ var speed: float = 100
 var normal: Vector3
 var has_init := false
 
+@onready var audio : AudioStreamPlayer3D = $Audio
+var impact = preload("res://assets/audio/impactMetal_heavy_002.ogg")
+
 func _ready():
 	pass
 
@@ -48,11 +51,18 @@ func check_col(body):
 	# await Util.hide3d(self)
 
 	var particles = load("res://gpu_particles_3d.tscn").instantiate()
-	particles.global_position = global_position
 	if $Area3D/MeshInstance3D.material_override:
 		particles.material_override = $Area3D/MeshInstance3D.material_override
 
 	get_tree().root.add_child(particles)
+	particles.global_position = global_position
+
+	remove_child(audio)
+	get_tree().root.add_child(audio)
+	audio.global_position = global_position
+	audio.stream = impact
+	audio.play()
+
 	queue_free()
 	return true
 
