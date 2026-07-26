@@ -3,10 +3,10 @@ extends Node
 signal change_level
 signal on_collect_item(type)
 signal do_effect(type)
-signal on_slot_interact(slot_current)
-signal on_slot_success(type)
+signal on_slot_interact(slot_current, slot_position)
+signal on_slot_success(type, slot_position)
 
-signal start_countdown(image, time: float, type: StringName)
+signal start_countdown(time: float, slot_ref)
 
 signal countdown_timeout
 signal player_exists(player)

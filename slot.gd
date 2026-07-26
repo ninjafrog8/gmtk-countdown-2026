@@ -20,29 +20,35 @@ func _ready():
 	Game.start_slot.connect(func(slot):
 		if slot == Islot.slot_position:
 
-			Game.start_countdown.emit(sprite.texture, Islot.time, current_type)
+			Game.start_countdown.emit(Islot.time, self)
 			running = true
 	)
 
 func on_interact():
-	Game.on_slot_interact.emit(current_type)
+	if time_left > 0:
+		Game.on_slot_interact.emit(current_type, Islot.slot_position)
 
 func update():
 	if running:
-		if time_left == 0:
-			running = false
-			return
 		time_left -= 1
 		countdown.update(time_left)
 
+		if time_left == 0:
+			running = false
+			sprite.texture = null
+			await get_tree().create_timer(0.2).timeout
+			current_type = null
+			return
 
-func on_slot_success(item_type: StringName):
-	print("inserted ", str(item_type))
 
-	current_type = item_type
-	var img = Game.images.get(item_type)
-	sprite.texture = img
-	# await Game.full_tick
-	
-	if Islot.slot_position == 0:
-		Game.start_slot.emit(0)
+func on_slot_success(item_type: StringName, slot_position):
+	if slot_position == Islot.slot_position:
+		print("inserted ", str(item_type))
+
+		current_type = item_type
+		var img = Game.images.get(item_type)
+		sprite.texture = img
+		# await Game.full_tick
+		
+		if Islot.slot_position == 0:
+			Game.start_slot.emit(0)

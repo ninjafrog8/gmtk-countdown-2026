@@ -101,5 +101,14 @@ script = ExtResource("11_cuxq2")
 [node name="Enemy" parent="." unique_id=457445010 instance=ExtResource("12_yl73a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -105)
 
-[node name="Cube" parent="." unique_id=1340620091 instance=ExtResource("14_s77qv")]
+[node name="Slot" parent="." unique_id=1340620091 instance=ExtResource("14_s77qv")]
 transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 2.5, -25)
+
+[node name="Slot2" parent="." unique_id=1510005720 instance=ExtResource("14_s77qv")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 5.4767666, 2.5, -25)
+slot_position = 1
+time = 10
+
+[node name="Item2" parent="." unique_id=44083889 instance=ExtResource("4_s77qv")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 4, -40)
+type = &"shoot"

@@ -18,7 +18,7 @@ material = SubResource("StandardMaterial3D_2cqfq")
 viewport_path = NodePath("SubViewport")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iwtcp"]
-bg_color = Color(0.46666667, 0.49019608, 0.654902, 1)
+bg_color = Color(0.0627451, 0.14509805, 0.25882354, 1)
 corner_radius_top_left = 100
 corner_radius_top_right = 100
 corner_radius_bottom_right = 100

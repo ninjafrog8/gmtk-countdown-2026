@@ -5,7 +5,11 @@ var item_selected = null
 @onready var timer: Timer = Timer.new()
 @onready var tick_timer: Timer = Timer.new()
 
-var type = null
+# var type = null
+
+var slot_running = -1
+
+var active_slot_ref = null
 
 func _ready():
 	# current_level = levels.find(get_tree().current_scene)
@@ -17,18 +21,26 @@ func _ready():
 
 	timer.timeout.connect(func():
 		Game.countdown_timeout.emit()
-		Game.do_effect.emit(type)
+		Game.do_effect.emit(active_slot_ref.current_type)
 
 		print("timeout")
+		tick_timer.stop()
+		Game.full_tick.emit()
+		Game.start_slot.emit(slot_running + 1)
+		# await get_tree().process_frame
 	)
 	tick_timer.timeout.connect(func():
 		Game.full_tick.emit()
 	)
-	Game.start_countdown.connect(func(_image, time, _type):
+	Game.start_countdown.connect(func(time, slot_ref):
 		tick_timer.start(1.0)
-		type = _type
+		# type = _type
+		active_slot_ref = slot_ref
 		print("timer set for", time)
 		timer.start(time)
+	)
+	Game.start_slot.connect(func(slot):
+		slot_running = slot
 	)
 
 	Game.change_level.connect(func (): 
@@ -54,9 +66,9 @@ func on_select_item(type_):
 	item_selected = type_
 	Game.set_item_inventory.emit(item_selected)
 
-func on_slot_interact(current):
+func on_slot_interact(current, slot_position):
 	if item_selected != null:
-		Game.on_slot_success.emit(item_selected)
+		Game.on_slot_success.emit(item_selected, slot_position)
 
 		item_selected = current
 		Game.set_item_inventory.emit(item_selected)
