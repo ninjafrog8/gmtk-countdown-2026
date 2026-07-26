@@ -31,9 +31,22 @@ var images = {
 
 var die_sound = preload("res://assets/audio/metalPot3.ogg")
 
+var tick_sound = preload("res://assets/audio/impactMetal_heavy_002.ogg")
+
+var success = preload("res://assets/audio/sucess1.mp3")
+
 func _ready():
-	player_exists.connect(func(player): player_ref = player)
 	add_child(audio)
+	player_exists.connect(func(player): 
+		player_ref = player
+		audio.global_position = player.global_position
+	)
+	full_tick.connect(func():
+		if not audio.playing:
+
+			audio.stream = tick_sound
+			audio.play()
+	)
 
 func freeze_frame(duration: float) -> void:
 	Engine.time_scale = 0.1
@@ -44,6 +57,10 @@ func freeze_frame(duration: float) -> void:
 	Engine.time_scale = 1.0
 
 func die():
-	audio.stream = die_sound
-	audio.play()
+	Util.play_sound(audio, die_sound)
 	get_tree().reload_current_scene.call_deferred()
+
+func play_success():
+
+	Util.play_sound(audio, success)
+	audio.play()

@@ -18,13 +18,13 @@
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
 
-[sub_resource type="Sky" id="Sky_h2yge"]
+[sub_resource type="Sky" id="Sky_xbcdb"]
 sky_material = SubResource("ProceduralSkyMaterial_eqrsh")
 
 [sub_resource type="Environment" id="Environment_3l65w"]
 background_mode = 1
 background_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
-sky = SubResource("Sky_h2yge")
+sky = SubResource("Sky_xbcdb")
 glow_enabled = true
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_xbcdb"]

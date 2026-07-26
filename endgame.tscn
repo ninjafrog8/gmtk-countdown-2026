@@ -1,3 +1,26 @@
 [gd_scene format=3 uid="uid://btax1yxeodocb"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_fcnuw"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_h2yge"]
+sky_material = SubResource("ProceduralSkyMaterial_fcnuw")
+
+[sub_resource type="Environment" id="Environment_5nx2f"]
+background_mode = 1
+background_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
+sky = SubResource("Sky_h2yge")
+glow_enabled = true
+
 [node name="Endgame" type="Node3D" unique_id=2095622916]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=76472897]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 0.23278868, 1)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1821238111]
+environment = SubResource("Environment_5nx2f")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=2060346327]
+outline_modulate = Color(0.0627451, 0.14509805, 0.25882354, 1)
+text = "Thank you for playing !!"

@@ -35,3 +35,10 @@ static func make_timer(node: Node, time_sec: float, oneshot : bool = false):
 	timer.timeout.connect(func(): timer.queue_free())
 	timer.start()
 	return timer
+
+static func play_sound(audio: AudioStreamPlayer3D, stream):
+
+	audio.stream = stream
+	audio.play()
+
+	audio.pitch_scale = randf_range(0.85, 1.15)

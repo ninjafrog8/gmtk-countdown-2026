@@ -8,7 +8,7 @@ var normal: Vector3
 var has_init := false
 
 @onready var audio : AudioStreamPlayer3D = $Audio
-var impact = preload("res://assets/audio/impactMetal_heavy_002.ogg")
+var impact = preload("res://assets/audio/Crunch_3.ogg")
 
 func _ready():
 	pass
@@ -60,8 +60,7 @@ func check_col(body):
 	remove_child(audio)
 	get_tree().root.add_child(audio)
 	audio.global_position = global_position
-	audio.stream = impact
-	audio.play()
+	Util.play_sound(audio, impact)
 
 	queue_free()
 	return true
