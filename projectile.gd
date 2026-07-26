@@ -46,6 +46,11 @@ func check_col(body):
 
 				get_tree().root.add_child(particles)
 
+				var particles2 = load("res://burst_big_2.tscn").instantiate()
+				particles2.global_position = body.global_position + Vector3.UP * i
+
+				get_tree().root.add_child(particles2)
+
 			body.queue_free()
 		else:
 			return

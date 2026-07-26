@@ -11,7 +11,7 @@ height = 1.6
 
 [node name="BurstBig" type="GPUParticles3D" unique_id=525990592]
 emitting = false
-amount = 40
+amount = 20
 one_shot = true
 explosiveness = 1.0
 process_material = ExtResource("1_uk41y")

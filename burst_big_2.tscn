@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://gjucw6i8iqv3"]
+
+[ext_resource type="Material" uid="uid://biomd8xovjdvf" path="res://new_particle_process_material.tres" id="1_h3ew6"]
+[ext_resource type="Material" uid="uid://dgtslke5x46uu" path="res://surface_color.tres" id="2_h3ew6"]
+[ext_resource type="Script" uid="uid://cwh85aqkil7dt" path="res://burst.gd" id="3_8g2lb"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_h3ew6"]
+material = ExtResource("2_h3ew6")
+
+[node name="BurstBig2" type="GPUParticles3D" unique_id=525990592]
+emitting = false
+amount = 20
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("1_h3ew6")
+draw_pass_1 = SubResource("BoxMesh_h3ew6")
+script = ExtResource("3_8g2lb")

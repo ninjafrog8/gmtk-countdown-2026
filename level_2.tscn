@@ -73,7 +73,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 8.38
 [node name="Killzone" parent="." unique_id=2062853578 instance=ExtResource("3_xbcdb")]
 
 [node name="Item" parent="." unique_id=876519895 instance=ExtResource("4_s77qv")]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 4, -40)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 4, -40)
 type = &"shoot"
 
 [node name="NextLevel" parent="." unique_id=1295327898 instance=ExtResource("6_78pok")]
@@ -102,4 +102,4 @@ script = ExtResource("11_cuxq2")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -105)
 
 [node name="Cube" parent="." unique_id=1340620091 instance=ExtResource("14_s77qv")]
-transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 3, -25)
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 2.5, -25)
