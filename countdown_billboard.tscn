@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://3xlece8xmyr5"]
 
 [ext_resource type="Script" uid="uid://djhc585y4ppaq" path="res://countdown_billboard.gd" id="1_g0n7v"]
+[ext_resource type="LabelSettings" uid="uid://75qqrwuxhqe5" path="res://white_label.tres" id="2_tcbgj"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_074og"]
 viewport_path = NodePath("SubViewport")
@@ -15,10 +16,6 @@ material = SubResource("StandardMaterial3D_2cqfq")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_ycdy4"]
 viewport_path = NodePath("SubViewport")
-
-[sub_resource type="LabelSettings" id="LabelSettings_sgpot"]
-font_size = 96
-font_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
 
 [node name="CountdownSign" type="MeshInstance3D" unique_id=1377299588]
 mesh = SubResource("QuadMesh_vivmo")
@@ -57,7 +54,7 @@ offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "hellos"
-label_settings = SubResource("LabelSettings_sgpot")
+label_settings = ExtResource("2_tcbgj")
 
 [node name="Timer" type="Timer" parent="." unique_id=1818712174]
 one_shot = true

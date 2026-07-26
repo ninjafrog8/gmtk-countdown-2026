@@ -13,6 +13,8 @@ signal player_exists(player)
 signal full_tick
 signal set_item_inventory(type)
 
+signal interactable(value)
+
 var current_level = 2
 @onready var levels = ["res://main.tscn", "res://level1.tscn"]
 

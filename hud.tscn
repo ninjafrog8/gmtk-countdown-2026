@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://dx2deyqtqpxra" path="res://assets/death.svg" id="2_640wx"]
 [ext_resource type="Texture2D" uid="uid://cs8owg1d5i1sl" path="res://assets/crosshair.svg" id="4_640wx"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_ds0p5"]
+font_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
+
 [node name="Control" type="Control" unique_id=1289878667]
 layout_mode = 3
 anchors_preset = 15
@@ -67,6 +70,13 @@ mouse_filter = 2
 texture = ExtResource("4_640wx")
 expand_mode = 2
 stretch_mode = 4
+
+[node name="InteractWithE" type="Label" parent="CenterContainer" unique_id=1414341006]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -60)
+text = "Interact with E"
+label_settings = SubResource("LabelSettings_ds0p5")
 
 [node name="Inventory" type="TextureRect" parent="." unique_id=1552386019]
 custom_minimum_size = Vector2(100, 100)

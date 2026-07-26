@@ -32,6 +32,8 @@ func camera_shake(period = period_default, magnitude = magnitude_default):
 
 		self.transform.origin = initial_transform.origin + offset
 		_shake_timer -= get_process_delta_time()
+		if not is_inside_tree():
+			return
 		await get_tree().process_frame
 
 

@@ -63,10 +63,14 @@ func is_coyote_time_active(type):
 func _process(delta):
 	Game.player_exists.emit(self)
 
-	if Input.is_action_just_pressed("interact"):
-		var ray: RayCast3D = $Camera3D/RayCast3D
-		if ray.get_collider() is Interactable:
+	var ray: RayCast3D = $Camera3D/RayCast3D
+	if ray.get_collider() is Interactable:
+		Game.interactable.emit(true)
+
+		if Input.is_action_just_pressed("interact"):
 			ray.get_collider().on_interact()
+	else:
+		Game.interactable.emit(false)
 
 
 func _physics_process(delta: float) -> void:

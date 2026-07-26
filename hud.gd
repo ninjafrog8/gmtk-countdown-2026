@@ -32,6 +32,9 @@ func _ready():
 			inventory.texture = Game.images.get(type)
 			
 	)
+	Game.interactable.connect(func(value):
+		$CenterContainer/InteractWithE.visible = value
+	)
 
 func _process(delta):
 
