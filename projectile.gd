@@ -43,8 +43,12 @@ func check_col(body):
 
 	var particles = load("res://gpu_particles_3d.tscn").instantiate()
 	particles.global_position = global_position
+	if $Area3D/MeshInstance3D.material_override:
+		particles.material_override = $Area3D/MeshInstance3D.material_override
+
 	get_tree().root.add_child(particles)
 	queue_free()
+	return true
 
 func _physics_process(delta: float) -> void:
 	velocity = normal * speed

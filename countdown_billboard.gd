@@ -3,7 +3,7 @@ extends MeshInstance3D
 @onready var timer: Timer = $Timer
 @onready var label: Label = get_node("SubViewport/Control/Label")
 @export var texture: ViewportTexture = null
-@export var size := 4
+@export var size := 4.0
 @export var auto_sync := true
 
 func _ready():
