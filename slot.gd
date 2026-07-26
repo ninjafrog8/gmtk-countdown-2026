@@ -35,6 +35,7 @@ func update():
 
 		if time_left == 0:
 			running = false
+			enabled = false
 			sprite.texture = null
 			await get_tree().create_timer(0.2).timeout
 			current_type = null

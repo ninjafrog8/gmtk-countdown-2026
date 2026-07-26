@@ -11,6 +11,9 @@ var slot_running = -1
 
 var active_slot_ref = null
 
+func _process(delta):
+	Game.inventory_state.emit(item_selected)
+
 func _ready():
 	# current_level = levels.find(get_tree().current_scene)
 

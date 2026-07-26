@@ -6,7 +6,10 @@
 [ext_resource type="Texture2D" uid="uid://cs8owg1d5i1sl" path="res://assets/crosshair.svg" id="4_640wx"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_ds0p5"]
-font_color = Color(0.8039216, 0.84313726, 0.8392157, 1)
+font_size = 24
+font_color = Color(0.9490196, 1, 0.99607843, 1)
+outline_size = 4
+outline_color = Color(0, 0, 0, 1)
 
 [node name="Control" type="Control" unique_id=1289878667]
 layout_mode = 3

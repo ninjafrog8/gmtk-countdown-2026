@@ -36,6 +36,8 @@ var tick_sound = preload("res://assets/audio/impactMetal_heavy_002.ogg")
 
 var success = preload("res://assets/audio/sucess1.mp3")
 
+signal inventory_state(type)
+
 func _ready():
 	add_child(audio)
 	player_exists.connect(func(player): 

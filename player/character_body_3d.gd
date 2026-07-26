@@ -38,6 +38,8 @@ var last_on_floor := true
 
 @onready var shoot_sound = preload("res://assets/audio/laser2.ogg")
 
+var has_inventory := false
+
 func _ready():
 	for i in range(num_footsteps):
 		footstep_sounds.push_back(load("res://assets/audio/footstep0" + str(i) + ".ogg"))
@@ -55,6 +57,10 @@ func _ready():
 
 	Game.do_effect.connect(on_do_effect)
 
+	Game.inventory_state.connect(func(state):
+		has_inventory = state != null
+	)
+
 func is_jump_buffer_active():
 	return not jump_buffer.is_stopped()
 
@@ -68,13 +74,19 @@ func _process(delta):
 	Game.player_exists.emit(self)
 
 	var ray: RayCast3D = $Camera3D/RayCast3D
-	if ray.get_collider() is Interactable:
+
+	var slot_valid := true
+	if ray.get_collider() is Slot:
+		slot_valid = has_inventory
+
+	if ray.get_collider() is Interactable and ray.get_collider().enabled and slot_valid:
 		Game.interactable.emit(true)
 
 		if Input.is_action_just_pressed("interact"):
 			ray.get_collider().on_interact()
-	else:
-		Game.interactable.emit(false)
+		return
+
+	Game.interactable.emit(false)
 
 
 func _physics_process(delta: float) -> void:
