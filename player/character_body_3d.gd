@@ -82,11 +82,12 @@ func _physics_process(delta: float) -> void:
 		var time = 3.9 if Input.is_action_pressed("run") else 3.6
 		if vel > 10 and audio.playing == false and audio_timer.time_left < time:
 
+			audio.volume_db = 0
 			var rand = randi_range(0, num_footsteps - 1)
 			audio.stream = footstep_sounds[rand]
+			audio.pitch_scale = randf_range(0.85, 1.15)
 			audio.play()
 			audio_timer.start()
-			audio.pitch_scale = randf_range(0.85, 1.15)
 
 		last_on_floor_or_wall = "floor"
 		velocity.y = max(0, velocity.y)
@@ -95,6 +96,8 @@ func _physics_process(delta: float) -> void:
 		coyote_time.start(0.1)
 
 	if (is_on_floor() or is_on_wall()) and last_on_floor == false:
+
+		audio.volume_db = 6
 		var rand = randi_range(0, num_landing - 1)
 		audio.stream = landing_sounds[rand]
 		audio.play()
@@ -199,6 +202,7 @@ func on_do_effect(type: StringName):
 			
 		&"shoot":
 
+			audio.volume_db = 0
 			Util.play_sound(audio, load("res://assets/audio/laser2.ogg"))
 			shoot.call()
 			await Util.make_timer(self, 0.1).timeout
