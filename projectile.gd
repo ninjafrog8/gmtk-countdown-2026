@@ -30,6 +30,12 @@ func check_col(body):
 		if attacking == &"Enemy":
 			Game.freeze_frame(0.02)
 
+			for i in range(1,5):
+				var particles = load("res://burst_big.tscn").instantiate()
+				particles.global_position = body.global_position + Vector3.UP * i
+
+				get_tree().root.add_child(particles)
+
 			body.queue_free()
 		else:
 			return

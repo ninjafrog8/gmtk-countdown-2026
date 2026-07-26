@@ -118,6 +118,9 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("run"): 
 		speed = max_speed
 
+	# if Input.is_action_just_pressed("run"):
+		# shoot()
+
 	if is_input_allowed():
 		var input = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 		var movement_dir = transform.basis * Vector3(input.x, 0, input.y)
@@ -142,6 +145,19 @@ func _input(event: InputEvent) -> void:
 		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
+func shoot():
+	cam.camera_shake()
+	var new = proj.duplicate()
+	new.attacking = &"Enemy"
+	new.visible = true
+	proj.speed = 100
+
+	new.target = $Camera3D.global_position + $Camera3D.global_transform.basis.z * -100
+	get_tree().root.add_child(new)
+	new.global_position = $Camera3D.global_position
+	new.init()
+
+
 func on_do_effect(type: StringName):
 	match type:
 		&"speed":
@@ -161,18 +177,6 @@ func on_do_effect(type: StringName):
 			velocity.z *= 2.5
 			
 		&"shoot":
-
-			var shoot = func():
-				cam.camera_shake()
-				var new = proj.duplicate()
-				new.attacking = &"Enemy"
-				new.visible = true
-				proj.speed = 100
-
-				new.target = $Camera3D.global_position + $Camera3D.global_transform.basis.z * -100
-				get_tree().root.add_child(new)
-				new.global_position = $Camera3D.global_position
-				new.init()
 
 			shoot.call()
 			await Util.make_timer(self, 0.1).timeout
