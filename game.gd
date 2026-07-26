@@ -25,8 +25,13 @@ var images = {
 	&"shoot": preload("res://assets/bow-arrow.svg")
 }
 
+@onready var audio := AudioStreamPlayer3D.new()
+
+var die_sound = preload("res://assets/audio/metalPot3.ogg")
+
 func _ready():
 	player_exists.connect(func(player): player_ref = player)
+	add_child(audio)
 
 func freeze_frame(duration: float) -> void:
 	Engine.time_scale = 0.1
@@ -35,3 +40,8 @@ func freeze_frame(duration: float) -> void:
 
 	await timer.timeout
 	Engine.time_scale = 1.0
+
+func die():
+	audio.stream = die_sound
+	audio.play()
+	get_tree().reload_current_scene.call_deferred()

@@ -22,7 +22,7 @@ func check_col(body):
 
 	if body is Player:
 		if attacking == &"Player":
-			get_tree().reload_current_scene.call_deferred()
+			Game.die()
 		else:
 			return
 

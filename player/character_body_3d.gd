@@ -29,9 +29,17 @@ var actually_jumping = false
 var footstep_sounds = []
 var num_footsteps = 10
 
+var landing_sounds = []
+var num_landing = 5
+
+var last_on_floor := true
+
 func _ready():
 	for i in range(num_footsteps):
 		footstep_sounds.push_back(load("res://assets/audio/footstep0" + str(i) + ".ogg"))
+
+	for i in range(num_landing):
+		landing_sounds.push_back(load("res://assets/audio/impactSoft_medium_00" + str(i) + ".ogg"))
 
 	proj.attacking = &"Enemy"
 	var s : MeshInstance3D = proj.get_node("Area3D/MeshInstance3D")
@@ -63,8 +71,6 @@ func _process(delta):
 
 func _physics_process(delta: float) -> void:
 	if is_on_floor():
-
-
 		var vel = velocity.x ** 2 + velocity.z ** 2 
 
 		var time = 3.9 if Input.is_action_pressed("run") else 3.6
@@ -81,6 +87,13 @@ func _physics_process(delta: float) -> void:
 
 		actually_jumping = false
 		coyote_time.start(0.1)
+
+	if is_on_floor() and last_on_floor == false:
+		var rand = randi_range(0, num_landing - 1)
+		audio.stream = landing_sounds[rand]
+		audio.play()
+		audio_timer.start()
+		audio.pitch_scale = randf_range(0.85, 1.15)
 
 	elif is_on_wall():
 		if velocity.y < -3:
@@ -128,6 +141,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = lerp(velocity.x, movement_dir.x * speed, lerp_speed)
 		velocity.z = lerp(velocity.z, movement_dir.z * speed, lerp_speed)
 
+	last_on_floor = is_on_floor()
 	move_and_slide()
 
 func _notification(what: int) -> void:
@@ -167,7 +181,7 @@ func on_do_effect(type: StringName):
 			await Util.make_timer(self, 2).timeout
 			max_speed = old_speed
 		&"death":
-			get_tree().reload_current_scene.call_deferred()
+			Game.die()
 		&"jump":
 			if velocity.y > 0.5 * JUMP_SPEED:
 				velocity.y += JUMP_SPEED * 0.7
