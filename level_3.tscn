@@ -12,33 +12,35 @@
 [ext_resource type="PackedScene" uid="uid://b4siw6y40eh3r" path="res://killzone.tscn" id="11_4hpui"]
 [ext_resource type="PackedScene" uid="uid://312hx266pft2" path="res://assets/level3.blend" id="12_833wy"]
 [ext_resource type="PackedScene" uid="uid://cg40y0jhyi5jk" path="res://world_environment.tscn" id="12_g005c"]
+[ext_resource type="PackedScene" uid="uid://0vycmotbn1kt" path="res://assets/arrow.blend" id="13_ghrvs"]
+[ext_resource type="PackedScene" uid="uid://bb88qt0unpk0y" path="res://assets/arrow_no_circle.blend" id="14_jvy75"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_mx85b"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_jvy75"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hx44q"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g0tlw"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_mx85b")
+albedo_texture = SubResource("ViewportTexture_jvy75")
 
-[sub_resource type="QuadMesh" id="QuadMesh_n8vhr"]
+[sub_resource type="QuadMesh" id="QuadMesh_keufu"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_hx44q")
+material = SubResource("StandardMaterial3D_g0tlw")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_eqrsh"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_joegk"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_3l65w"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_m8gss"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rjtee"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wnq0t"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_3l65w")
+albedo_texture = SubResource("ViewportTexture_m8gss")
 
-[sub_resource type="QuadMesh" id="QuadMesh_1idop"]
+[sub_resource type="QuadMesh" id="QuadMesh_ra6nl"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_rjtee")
+material = SubResource("StandardMaterial3D_wnq0t")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_beq0j"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_gxey3"]
 viewport_path = NodePath("SubViewport")
 
 [node name="Level3" type="Node3D" unique_id=1391049898]
@@ -55,14 +57,14 @@ transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, -130.23596, 6.5081596, 0)
 [node name="MeshInstance3D2" parent="." unique_id=1625303882 instance=ExtResource("4_g0tlw")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 13.887749, -13.77663)
 visible = false
-mesh = SubResource("QuadMesh_n8vhr")
-texture = SubResource("ViewportTexture_eqrsh")
+mesh = SubResource("QuadMesh_keufu")
+texture = SubResource("ViewportTexture_joegk")
 
 [node name="MeshInstance3D" parent="." unique_id=1377299588 instance=ExtResource("5_keufu")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 3.8877487, -13.77663)
 visible = false
-mesh = SubResource("QuadMesh_1idop")
-texture = SubResource("ViewportTexture_beq0j")
+mesh = SubResource("QuadMesh_ra6nl")
+texture = SubResource("ViewportTexture_gxey3")
 
 [node name="Control" parent="." unique_id=1289878667 instance=ExtResource("7_m8gss")]
 
@@ -74,7 +76,7 @@ transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 25.436552, 8.651203, -8.58985
 type = &"jump"
 
 [node name="Cube" parent="." unique_id=1340620091 instance=ExtResource("10_gxey3")]
-transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 34, 7.5, -3)
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 34, 7.5, -3.5)
 
 [node name="Killzone" parent="." unique_id=2062853578 instance=ExtResource("11_4hpui")]
 
@@ -84,8 +86,14 @@ transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 34
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, 0)
 
 [node name="Cube2" parent="." unique_id=1242226517 instance=ExtResource("10_gxey3")]
-transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 34, 7.5, 3)
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, 34, 7.5, 3.5)
 slot_position = 1
 time = 3
 start_type = true
 init_type = &"jump"
+
+[node name="arrow" parent="." unique_id=480295479 instance=ExtResource("13_ghrvs")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 34, 7.5, -7.5)
+
+[node name="arrow_no_circle" parent="." unique_id=1456757542 instance=ExtResource("14_jvy75")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 34, 7.5, 0)

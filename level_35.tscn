@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://bo5aq378ly0mb"]
+
+[ext_resource type="PackedScene" uid="uid://cg40y0jhyi5jk" path="res://world_environment.tscn" id="1_y0qo8"]
+[ext_resource type="PackedScene" uid="uid://det8iljip24bl" path="res://light.tscn" id="2_0k2jy"]
+[ext_resource type="PackedScene" uid="uid://dkpqtaf7tl2v1" path="res://player/character_body_3d.tscn" id="3_yune1"]
+[ext_resource type="PackedScene" uid="uid://b4siw6y40eh3r" path="res://killzone.tscn" id="4_05p8b"]
+[ext_resource type="PackedScene" uid="uid://b0wsksinmly8d" path="res://item.tscn" id="5_ikiep"]
+[ext_resource type="PackedScene" uid="uid://15gl08c52pbl" path="res://next_level.tscn" id="6_inqnn"]
+[ext_resource type="PackedScene" uid="uid://dklfwf45uxulf" path="res://next_event_billboard.tscn" id="7_6yar6"]
+[ext_resource type="PackedScene" uid="uid://3xlece8xmyr5" path="res://countdown_billboard.tscn" id="8_nqk1g"]
+[ext_resource type="PackedScene" uid="uid://b453y0o0ifbnc" path="res://hud.tscn" id="9_407bk"]
+[ext_resource type="Script" uid="uid://dky5rclvlv70r" path="res://levels.gd" id="10_0p87d"]
+[ext_resource type="PackedScene" uid="uid://buibje6yvpskb" path="res://enemy.tscn" id="11_d66qj"]
+[ext_resource type="PackedScene" uid="uid://bi4mgh2qkna3t" path="res://slot.tscn" id="12_2okau"]
+[ext_resource type="PackedScene" uid="uid://c1m4k3m3ddela" path="res://assets/level35.blend" id="13_y0qo8"]
+[ext_resource type="PackedScene" uid="uid://0vycmotbn1kt" path="res://assets/arrow.blend" id="14_yune1"]
+[ext_resource type="PackedScene" uid="uid://bb88qt0unpk0y" path="res://assets/arrow_no_circle.blend" id="15_05p8b"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_yune1"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_05p8b"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_yune1")
+
+[sub_resource type="QuadMesh" id="QuadMesh_ikiep"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_05p8b")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_inqnn"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_6yar6"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nqk1g"]
+resource_local_to_scene = true
+albedo_texture = SubResource("ViewportTexture_6yar6")
+
+[sub_resource type="QuadMesh" id="QuadMesh_407bk"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_nqk1g")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_0p87d"]
+viewport_path = NodePath("SubViewport")
+
+[node name="Level35" type="Node3D" unique_id=1391049898]
+
+[node name="WorldEnvironment" parent="." unique_id=1214803432 instance=ExtResource("1_y0qo8")]
+
+[node name="DirectionalLight3D" parent="." unique_id=2060148455 instance=ExtResource("2_0k2jy")]
+transform = Transform3D(1, 0, 0, 0, 0.60149616, 0.79887575, 0, -0.79887575, 0.60149616, 5.1100655, 7.37998, -26.492332)
+
+[node name="CharacterBody3D" parent="." unique_id=1611494537 instance=ExtResource("3_yune1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -61.05385, 7.199547, -34.869797)
+
+[node name="Killzone" parent="." unique_id=2062853578 instance=ExtResource("4_05p8b")]
+
+[node name="Item" parent="." unique_id=876519895 instance=ExtResource("5_ikiep")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -55.933964, 4, -28.21141)
+type = &"shoot"
+
+[node name="NextLevel" parent="." unique_id=1295327898 instance=ExtResource("6_inqnn")]
+transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, 130.686, 1, -23.494)
+
+[node name="MeshInstance3D2" parent="." unique_id=1625303882 instance=ExtResource("7_6yar6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 13.887749, -13.77663)
+visible = false
+mesh = SubResource("QuadMesh_ikiep")
+texture = SubResource("ViewportTexture_inqnn")
+
+[node name="MeshInstance3D" parent="." unique_id=1377299588 instance=ExtResource("8_nqk1g")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 3.8877487, -13.77663)
+visible = false
+mesh = SubResource("QuadMesh_407bk")
+texture = SubResource("ViewportTexture_0p87d")
+
+[node name="Control" parent="." unique_id=1289878667 instance=ExtResource("9_407bk")]
+
+[node name="Levels" type="Node" parent="." unique_id=1182413381]
+script = ExtResource("10_0p87d")
+
+[node name="Item2" parent="." unique_id=2008781797 instance=ExtResource("5_ikiep")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -25.562008, 4, -30.60774)
+type = &"shoot"
+
+[node name="level35" parent="." unique_id=1632461194 instance=ExtResource("13_y0qo8")]
+
+[node name="Enemy2" parent="." unique_id=114636836 instance=ExtResource("11_d66qj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.35987, 1, -23.465637)
+
+[node name="Enemy3" parent="." unique_id=1474249921 instance=ExtResource("11_d66qj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.928604, 1, -32.802742)
+
+[node name="Cube" parent="." unique_id=1340620091 instance=ExtResource("12_2okau")]
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, -44.733627, 2.5, -45.836205)
+time = 2
+
+[node name="Cube2" parent="." unique_id=407928659 instance=ExtResource("12_2okau")]
+transform = Transform3D(-1.3113416e-07, 0, -3, 0, 3, 0, 3, 0, -1.3113416e-07, -44.733627, 2.5, -38.836205)
+slot_position = 1
+time = 1
+init_type = &"jump"
+
+[node name="arrow" parent="." unique_id=886161000 instance=ExtResource("14_yune1")]
+transform = Transform3D(-1, 0, -1.509958e-07, 0, 1, 0, 1.509958e-07, 0, -1, -44.733627, 2.5, -49.836205)
+
+[node name="arrow_no_circle" parent="." unique_id=1456757542 instance=ExtResource("15_05p8b")]
+transform = Transform3D(-1, 0, 1.509958e-07, 0, 1, 0, -1.509958e-07, 0, -1, -44.733627, 2.5, -42.336205)

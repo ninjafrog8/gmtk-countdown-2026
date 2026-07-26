@@ -13,32 +13,32 @@
 [ext_resource type="Script" uid="uid://dky5rclvlv70r" path="res://levels.gd" id="11_mx85b"]
 [ext_resource type="PackedScene" uid="uid://cg40y0jhyi5jk" path="res://world_environment.tscn" id="12_hx44q"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_mx85b"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_hx44q"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hx44q"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n8vhr"]
 resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_mx85b")
+albedo_texture = SubResource("ViewportTexture_hx44q")
 
-[sub_resource type="QuadMesh" id="QuadMesh_n8vhr"]
+[sub_resource type="QuadMesh" id="QuadMesh_eqrsh"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_hx44q")
-
-[sub_resource type="ViewportTexture" id="ViewportTexture_eqrsh"]
-viewport_path = NodePath("SubViewport")
+material = SubResource("StandardMaterial3D_n8vhr")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_3l65w"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rjtee"]
-resource_local_to_scene = true
-albedo_texture = SubResource("ViewportTexture_3l65w")
+[sub_resource type="ViewportTexture" id="ViewportTexture_rjtee"]
+viewport_path = NodePath("SubViewport")
 
-[sub_resource type="QuadMesh" id="QuadMesh_1idop"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1idop"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_rjtee")
+albedo_texture = SubResource("ViewportTexture_rjtee")
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_beq0j"]
+[sub_resource type="QuadMesh" id="QuadMesh_beq0j"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_1idop")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_nauge"]
 viewport_path = NodePath("SubViewport")
 
 [node name="Level1" type="Node3D" unique_id=1391049898]
@@ -55,14 +55,14 @@ transform = Transform3D(7, 0, 0, 0, 2, 0, 0, 0, 7, -77.94248, 6.5081596, 0)
 [node name="MeshInstance3D2" parent="." unique_id=1625303882 instance=ExtResource("8_usj0q")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 13.887749, -13.77663)
 visible = false
-mesh = SubResource("QuadMesh_n8vhr")
-texture = SubResource("ViewportTexture_eqrsh")
+mesh = SubResource("QuadMesh_eqrsh")
+texture = SubResource("ViewportTexture_3l65w")
 
 [node name="MeshInstance3D" parent="." unique_id=1377299588 instance=ExtResource("9_5j5gb")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -20, 3.8877487, -13.77663)
 visible = false
-mesh = SubResource("QuadMesh_1idop")
-texture = SubResource("ViewportTexture_beq0j")
+mesh = SubResource("QuadMesh_beq0j")
+texture = SubResource("ViewportTexture_nauge")
 
 [node name="level1" parent="." unique_id=1505495788 instance=ExtResource("10_5j5gb")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.199547, 0)
@@ -82,3 +82,7 @@ transform = Transform3D(-1.7484555e-07, 0, -4, 0, 4, 0, 4, 0, -1.7484555e-07, 33
 [node name="Killzone" parent="." unique_id=2062853578 instance=ExtResource("3_usj0q")]
 
 [node name="WorldEnvironment" parent="." unique_id=1214803432 instance=ExtResource("12_hx44q")]
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1921633463]
+transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, 24.47821, 10.744229, 4.068907)
+text = "Pickup the Item, then place it inside the countdown"

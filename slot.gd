@@ -11,6 +11,10 @@ var current_type = null
 @onready var time_left = Islot.time
 var running = false
 
+var blue = preload("res://surface_color.tres")
+
+var dead = preload("res://blue.tres")
+
 func _ready():
 	Game.on_slot_success.connect(on_slot_success)
 	countdown.update(Islot.time)
@@ -30,6 +34,11 @@ func _ready():
 func on_interact():
 	if time_left > 0:
 		Game.on_slot_interact.emit(current_type, Islot.slot_position)
+
+func _process(delta):
+	get_parent().get_node("MeshInstance3D").material_override = dead if running else blue
+
+		
 
 func update():
 	if running:
