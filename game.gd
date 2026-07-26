@@ -16,8 +16,8 @@ signal set_item_inventory(type)
 signal interactable(value)
 signal start_slot(slot_position)
 
-var current_level = 2
-@onready var levels = ["res://main.tscn", "res://level1.tscn", "res://level_2.tscn", "res://level_3.tscn", "res://level_4.tscn", "res://level_5.tscn"]
+var current_level = 0
+@onready var levels = ["res://main.tscn", "res://level1.tscn", "res://level_2.tscn", "res://level_3.tscn", "res://level_35.tscn", "res://level_4.tscn", "res://level_5.tscn"]
 
 var player_ref = null
 

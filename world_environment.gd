@@ -53,5 +53,7 @@ func _ready():
 	Game.full_tick.connect(second)
 	Game.do_effect.connect(effect)
 
+	environment.background_color = current_colour
+
 	# timer.start()
 	# timer.timeout.connect(second)
