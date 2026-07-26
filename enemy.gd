@@ -27,7 +27,8 @@ func shoot_projectile():
 	get_tree().root.add_child(new)
 	new.global_position = proj.global_position
 	new.init()
-	audio.play()
+	# audio.play()
+	Util.play_sound(audio, load("res://assets/audio/laser1.ogg"))
 
 func _ready():
 	add_child(timer2)

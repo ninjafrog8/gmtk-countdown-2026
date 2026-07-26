@@ -14,6 +14,7 @@ signal full_tick
 signal set_item_inventory(type)
 
 signal interactable(value)
+signal start_slot(slot_position)
 
 var current_level = 2
 @onready var levels = ["res://main.tscn", "res://level1.tscn"]
