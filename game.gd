@@ -42,10 +42,11 @@ func _ready():
 		audio.global_position = player.global_position
 	)
 	full_tick.connect(func():
-		if not audio.playing:
-
-			audio.stream = tick_sound
-			audio.play()
+		pass
+		# if not audio.playing:
+		#
+		# 	audio.stream = tick_sound
+		# 	audio.play()
 	)
 
 func freeze_frame(duration: float) -> void:

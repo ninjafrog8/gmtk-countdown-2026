@@ -8,7 +8,7 @@ var normal: Vector3
 var has_init := false
 
 @onready var audio : AudioStreamPlayer3D = $Audio
-var impact = preload("res://assets/audio/Crunch_3.ogg")
+var impact = preload("res://assets/audio/laser1.ogg")
 
 func _ready():
 	pass
@@ -31,6 +31,13 @@ func check_col(body):
 
 	elif body is Enemy:
 		if attacking == &"Enemy":
+
+
+			var aud2 = audio.duplicate()
+			get_tree().root.add_child(aud2)
+			aud2.global_position = global_position
+			Util.play_sound(aud2, load("res://assets/audio/zap1.ogg"))
+
 			Game.freeze_frame(0.02)
 
 			for i in range(1,5):
@@ -60,7 +67,7 @@ func check_col(body):
 	remove_child(audio)
 	get_tree().root.add_child(audio)
 	audio.global_position = global_position
-	Util.play_sound(audio, impact)
+	# Util.play_sound(audio, impact)
 
 	queue_free()
 	return true

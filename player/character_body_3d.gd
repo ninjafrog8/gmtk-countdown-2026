@@ -34,6 +34,8 @@ var num_landing = 5
 
 var last_on_floor := true
 
+@onready var shoot_sound = preload("res://assets/audio/laser2.ogg")
+
 func _ready():
 	for i in range(num_footsteps):
 		footstep_sounds.push_back(load("res://assets/audio/footstep0" + str(i) + ".ogg"))
@@ -92,7 +94,7 @@ func _physics_process(delta: float) -> void:
 		actually_jumping = false
 		coyote_time.start(0.1)
 
-	if is_on_floor() and last_on_floor == false:
+	if (is_on_floor() or is_on_wall()) and last_on_floor == false:
 		var rand = randi_range(0, num_landing - 1)
 		audio.stream = landing_sounds[rand]
 		audio.play()
@@ -145,7 +147,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = lerp(velocity.x, movement_dir.x * speed, lerp_speed)
 		velocity.z = lerp(velocity.z, movement_dir.z * speed, lerp_speed)
 
-	last_on_floor = is_on_floor()
+	last_on_floor = is_on_floor() or is_on_wall()
 	move_and_slide()
 
 func _notification(what: int) -> void:
@@ -177,6 +179,7 @@ func shoot():
 
 
 func on_do_effect(type: StringName):
+
 	match type:
 		&"speed":
 			print("recieved speed")
@@ -196,6 +199,7 @@ func on_do_effect(type: StringName):
 			
 		&"shoot":
 
+			Util.play_sound(audio, load("res://assets/audio/laser2.ogg"))
 			shoot.call()
 			await Util.make_timer(self, 0.1).timeout
 			shoot.call()

@@ -9,6 +9,7 @@ var player = null
 
 @onready var timer2: Timer = $Timer.duplicate()
 @onready var proj: Projectile = $Projectile
+@onready var audio: AudioStreamPlayer3D = $Audio
 
 var player_dir: float
 
@@ -26,6 +27,7 @@ func shoot_projectile():
 	get_tree().root.add_child(new)
 	new.global_position = proj.global_position
 	new.init()
+	audio.play()
 
 func _ready():
 	add_child(timer2)
