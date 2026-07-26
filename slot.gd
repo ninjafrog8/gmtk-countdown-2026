@@ -19,6 +19,9 @@ func _ready():
 	Game.full_tick.connect(update)
 	Game.start_slot.connect(func(slot):
 		if slot == Islot.slot_position:
+			if Islot.slot_position != 0:
+				Islot.time += 1
+				time_left += 1
 
 			Game.start_countdown.emit(Islot.time, self)
 			running = true
