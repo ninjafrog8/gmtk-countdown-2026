@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ckxm638jb3g6v"
+path="res://.godot/imported/Hell and Demons.ogg-0059c07b435d55544cef198a7826c9b6.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/Hell and Demons.ogg"
+dest_files=["res://.godot/imported/Hell and Demons.ogg-0059c07b435d55544cef198a7826c9b6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

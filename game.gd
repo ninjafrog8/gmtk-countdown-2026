@@ -38,11 +38,15 @@ var success = preload("res://assets/audio/sucess1.mp3")
 
 signal inventory_state(type)
 
+var music := preload("res://player/music.tscn").instantiate()
+
 func _ready():
 	add_child(audio)
+	add_child(music)
 	player_exists.connect(func(player): 
 		player_ref = player
 		audio.global_position = player.global_position
+		music.global_position = player.global_position
 	)
 	full_tick.connect(func():
 		pass
