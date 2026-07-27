@@ -8,8 +8,8 @@ var max_speed = MAX_SPEED
 const GRAVITY = 80
 const JUMP_SPEED = 30
 
-# const mouse_sensitivity = 0.002
-const mouse_sensitivity = 0.01
+const mouse_sensitivity = 0.004
+# const mouse_sensitivity = 0.01
 
 var wall_col_data: Vector3 = Vector3.ZERO
 var last_on_floor_or_wall = "wall"

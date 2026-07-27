@@ -79,4 +79,5 @@ interact={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_s3tc_bptc=true
 environment/defaults/default_clear_color=Color(0.8646751, 0.86467516, 0.8646751, 1)

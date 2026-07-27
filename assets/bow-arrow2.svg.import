@@ -3,16 +3,17 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d1btjqo7pmhra"
+path.s3tc="res://.godot/imported/bow-arrow2.svg-59edf44d1e582e004d8cce0819f79e29.s3tc.ctex"
 path.etc2="res://.godot/imported/bow-arrow2.svg-59edf44d1e582e004d8cce0819f79e29.etc2.ctex"
 metadata={
-"imported_formats": ["etc2_astc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/bow-arrow2.svg"
-dest_files=["res://.godot/imported/bow-arrow2.svg-59edf44d1e582e004d8cce0819f79e29.etc2.ctex"]
+dest_files=["res://.godot/imported/bow-arrow2.svg-59edf44d1e582e004d8cce0819f79e29.s3tc.ctex", "res://.godot/imported/bow-arrow2.svg-59edf44d1e582e004d8cce0819f79e29.etc2.ctex"]
 
 [params]
 

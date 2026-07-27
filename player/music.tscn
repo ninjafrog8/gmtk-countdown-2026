@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://pu0aio2p4f38"]
 
-[ext_resource type="AudioStream" uid="uid://dbqticsub7ajc" path="res://assets/Planet Hell.ogg" id="1_pinnu"]
-[ext_resource type="Script" uid="uid://d3k5b36y6dyo2" path="res://player/music.gd" id="2_pinnu"]
+[ext_resource type="AudioStream" uid="uid://hnptdlj6q3ik" path="res://assets/Under Attack.ogg" id="1_pinnu"]
 
 [node name="Music" type="AudioStreamPlayer3D" unique_id=142676966]
 stream = ExtResource("1_pinnu")
 autoplay = true
-script = ExtResource("2_pinnu")
